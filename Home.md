@@ -14,7 +14,9 @@ Repository URL: https://github.com/Dusty-Prater/EPP622-2026-SNPCalling/wiki
 
 ## Setup
 
-Create directory and symbolically link provided files. I first made a directory to keep this analysis separate from what we have done in-class, and then mirrored the structure of keeping the raw data separate from the analysis.  
+Create directory and symbolically link provided files. 
+
+I first made a directory to keep this analysis separate from what we have done in-class, and then mirrored the structure of keeping the raw data separate from the analysis.  
 
 ```bash
 mkdir test_2/
