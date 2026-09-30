@@ -341,9 +341,23 @@ ls -lh *html
 ```
 
 
-I am a bit confused on the MultiQC part. I know what it does and how it works, but its the part from the template that is confusing (ask about on Thursday). So for now, I am going to run Multiqc, just like we did in lab. 
+I am a bit confused on the MultiQC part. I know what it does and how it works, but its the part from the template that is confusing (ask about on Thursday). So for now, I am going to run Multiqc, just like we did in lab (but with the `-n` flag to name it something unique). 
 
 ```bash 
+multiqc . -n multiqc_report_raw_reads.html
+```
+And we can see with `ls -lh *html` that it worked! 
+
+```bash
+-rw-r--r-- 1 dprater6 isaac2846 523K Sep 30 14:03 Sample_A_R1_fastqc.html
+-rw-r--r-- 1 dprater6 isaac2846 522K Sep 30 14:03 Sample_A_R2_fastqc.html
+-rw-r--r-- 1 dprater6 isaac2846 526K Sep 30 14:03 Sample_B_R1_fastqc.html
+-rw-r--r-- 1 dprater6 isaac2846 525K Sep 30 14:03 Sample_B_R2_fastqc.html
+-rw-r--r-- 1 dprater6 isaac2846 550K Sep 30 14:03 Sample_C_R1_fastqc.html
+-rw-r--r-- 1 dprater6 isaac2846 552K Sep 30 14:03 Sample_C_R2_fastqc.html
+-rw-r--r-- 1 dprater6 isaac2846 510K Sep 30 14:03 Sample_D_R1_fastqc.html
+-rw-r--r-- 1 dprater6 isaac2846 510K Sep 30 14:03 Sample_D_R2_fastqc.html
+-rw-r--r-- 1 dprater6 isaac2846 2.4M Sep 30 14:24 multiqc_report_raw_reads.html
 ```
 
 
@@ -356,11 +370,23 @@ for f in *.fastq.gz; do
 done | column -t
 ```
 
-This gives the total reads, then the total bases, then the average read length for each file.
+This gives the total reads, then the total bases, then the average read length for each file. 
+
+So I copied this into a shell script using the command `nano megs_multiqc_script.sh` and ran it using `bash megs_multiqc_script`. This was my output... 
+
+```bash 
+Sample_A_R1.fastq.gz  804650  120697500  150.0
+Sample_A_R2.fastq.gz  804650  120697500  150.0
+Sample_B_R1.fastq.gz  160930  24139500   150.0
+Sample_B_R2.fastq.gz  160930  24139500   150.0
+Sample_C_R1.fastq.gz  804650  120697500  150.0
+```
+
+
 
 ### Results
 
-MultiQC report path and name: `_______`
+MultiQC report path `/lustre/isaac24/proj/UTK0505/dprater6/test_2/analysis/01_FastQC_raw_reads` and name: `multiqc_report_raw_reads.html`. 
 
 One sample has adapter and polyG issues, one sample has low quality, one sample has low coverage, and one is problem free. Label each sample below with its quality issues.
 For each sample, report R1 + R2.
