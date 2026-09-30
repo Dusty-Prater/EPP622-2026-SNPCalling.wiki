@@ -380,13 +380,17 @@ Sample_A_R2.fastq.gz  804650  120697500  150.0
 Sample_B_R1.fastq.gz  160930  24139500   150.0
 Sample_B_R2.fastq.gz  160930  24139500   150.0
 Sample_C_R1.fastq.gz  804650  120697500  150.0
+Sample_C_R2.fastq.gz  804650  120697500  150.0
+Sample_D_R1.fastq.gz  804650  120697500  150.0
+Sample_D_R2.fastq.gz  804650  120697500  150.0
 ```
 
 
 
 ### Results
 
-MultiQC report path `/lustre/isaac24/proj/UTK0505/dprater6/test_2/analysis/01_FastQC_raw_reads` and name: `multiqc_report_raw_reads.html`. 
+MultiQC report path `/lustre/isaac24/proj/UTK0505/dprater6/test_2/analysis/01_FastQC_raw_reads` and name: `multiqc_report_raw_reads.html`. I then used `scp sphinx:/lustre/isaac24/proj/UTK0505/dprater6/test_2/analysis/01_FastQC
+_raw_reads/multiqc_report_raw_reads.html .` on my local terminal to get a copy of it to my `Downloads/` directory on my local machine.
 
 One sample has adapter and polyG issues, one sample has low quality, one sample has low coverage, and one is problem free. Label each sample below with its quality issues.
 For each sample, report R1 + R2.
@@ -396,7 +400,7 @@ For each sample, report R1 + R2.
 | A | \- | \- | \- |
 | B | \- | \- | \- |
 | C | \- | \- | \- |
-| D | \- | \- | \- |
+| D | \- | \- | **Low Quality** |
 
 ## Step 2: Read Trimming and Filtering (fastp)
 
