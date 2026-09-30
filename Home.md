@@ -59,6 +59,35 @@ link_data.sh  sacCer3.fa.0123  sacCer3.fa.ann          sacCer3.fa.fai
 sacCer3.fa    sacCer3.fa.amb   sacCer3.fa.bwt.2bit.64  sacCer3.fa.pac
 ```
 
+Now, we can use the same logic on our raw reads. 
+
+```bash
+cd ../raw_reads/
+nano link_data.sh
+```
+
+Our script is slightly different since we have the same file type. 
+
+```bash
+for filename in /lustre/isaac24/proj/UTK0505/test2/reads/*fastq.gz
+do 
+echo $filename
+ln -s $filename .
+done
+```
+And we just run this file ...  
+
+```bash
+bash link_data.sh
+ls
+```
+and it works!
+
+```bash
+Sample_A_R1.fastq.gz  Sample_B_R1.fastq.gz  Sample_C_R1.fastq.gz  Sample_D_R1.fastq.gz  link_data.sh
+Sample_A_R2.fastq.gz  Sample_B_R2.fastq.gz  Sample_C_R2.fastq.gz  Sample_D_R2.fastq.gz
+```
+
 
 
 ## Step 1: Quality Control (FastQC + MultiQC)
