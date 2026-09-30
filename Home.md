@@ -24,6 +24,43 @@ cd test_2/
 mkdir raw_data/ analysis/
 ```
 
+Now, let's get our data into our `raw_data/` folder. I want to keep the reference files separate from my raw reads. 
+
+```bash
+cd raw_data/
+mkdir reference_files/ raw_reads/
+```
+
+Now, let's make a quick sh file to symbolically link all our files to their appropriate area. 
+
+```bash
+cd reference_files/
+nano link_data.sh
+```
+
+Inside our `link_data.sh` lets use this script. I tested it by just running the `echo` line, and after I saw it worked as I wanted, I just added the `ln -s` line.  
+
+```bash
+for filename in /lustre/isaac24/proj/UTK0505/test2/ref/*
+do 
+echo $filename
+ln -s $filename .
+done
+```
+And then we run the file. 
+
+```bash
+bash link_data.sh
+```
+And it worked. We can see all out files in this folder using the `ls` command. 
+
+```bash
+link_data.sh  sacCer3.fa.0123  sacCer3.fa.ann          sacCer3.fa.fai
+sacCer3.fa    sacCer3.fa.amb   sacCer3.fa.bwt.2bit.64  sacCer3.fa.pac
+```
+
+
+
 ## Step 1: Quality Control (FastQC + MultiQC)
 
 ### Commands
