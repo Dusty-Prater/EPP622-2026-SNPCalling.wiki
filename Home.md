@@ -98,13 +98,39 @@ mkdir 01_FastQC_raw_reads 02_fastp 03_alignment_bwa-mem2_and_samtools 04_variant
 
 ## Step 1: Quality Control (FastQC + MultiQC)
 
+Okay our first thing to do is to get some baseline statistics about our raw sample reads. We are going to use FastQC to run the stats and then MultiQC to summarize and visualize the results. To use these softwares, I will be using the `snps` conda environment from class. To activate it, I used the command `conda activate snps`. Now that it is has been activated, let's get into our first folder, link our data, and get a bash script working (starting from the `analysis` folder). 
+
 ### Commands
 
-Comments 
+```
+cd 01_FastQC_raw_reads/
+nano link_data.sh
+```
+I feel like there is a smoother way to do this, but this is the script I made. 
 
+```bash
+for filename in ../../raw_data/raw_reads/*fastq.gz
+do
+echo $filename
+ln -s $filename
+done
 ```
-commands
+And it worked (use `ls -lh`). 
+
+```bash
+total 4.0K
+lrwxrwxrwx 1 dprater6 isaac2846 45 Sep 30 11:08 Sample_A_R1.fastq.gz -> ../../raw_data/raw_reads/Sample_A_R1.fastq.gz
+lrwxrwxrwx 1 dprater6 isaac2846 45 Sep 30 11:08 Sample_A_R2.fastq.gz -> ../../raw_data/raw_reads/Sample_A_R2.fastq.gz
+lrwxrwxrwx 1 dprater6 isaac2846 45 Sep 30 11:08 Sample_B_R1.fastq.gz -> ../../raw_data/raw_reads/Sample_B_R1.fastq.gz
+lrwxrwxrwx 1 dprater6 isaac2846 45 Sep 30 11:08 Sample_B_R2.fastq.gz -> ../../raw_data/raw_reads/Sample_B_R2.fastq.gz
+lrwxrwxrwx 1 dprater6 isaac2846 45 Sep 30 11:08 Sample_C_R1.fastq.gz -> ../../raw_data/raw_reads/Sample_C_R1.fastq.gz
+lrwxrwxrwx 1 dprater6 isaac2846 45 Sep 30 11:08 Sample_C_R2.fastq.gz -> ../../raw_data/raw_reads/Sample_C_R2.fastq.gz
+lrwxrwxrwx 1 dprater6 isaac2846 45 Sep 30 11:08 Sample_D_R1.fastq.gz -> ../../raw_data/raw_reads/Sample_D_R1.fastq.gz
+lrwxrwxrwx 1 dprater6 isaac2846 45 Sep 30 11:08 Sample_D_R2.fastq.gz -> ../../raw_data/raw_reads/Sample_D_R2.fastq.gz
+-rw-r--r-- 1 dprater6 isaac2846 91 Sep 30 11:08 link_data.sh
 ```
+
+
 
 MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
 
