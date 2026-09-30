@@ -13,7 +13,7 @@ Server: Sphinx
 Repository URL: https://github.com/Dusty-Prater/EPP622-2026-SNPCalling/wiki
 
 ## Setup
-
+### Directories and Files
 Create directory and symbolically link provided files. 
 
 I first made a directory to keep this analysis separate from what we have done in-class, and then mirrored the structure of keeping the raw data separate from the analysis.  
@@ -96,9 +96,184 @@ mkdir 01_FastQC_raw_reads 02_fastp 03_alignment_bwa-mem2_and_samtools 04_variant
 ```
 
 
+### Conda Environment
+For this analysis, I will be using the `snps` conda environment from class. To activate it, I used the command `conda activate snps`. It was created using [this tutorial](https://github.com/mestato/EPP622_2026/wiki/Module-2.1---project-set-up%2C-conda%2C-fastqc%2C-multiqc#miniconda-set-up). 
+
+
+
+Here are all the software versions for this conda environment. 
+```bash
+# packages in environment at /lustre/isaac24/scratch/dprater6/miniconda3/envs/snps:
+#
+# Name                       Version          Build                 Channel
+_openmp_mutex                4.5              20_gnu                conda-forge
+_python_abi3_support         1.0              hd8ed1ab_3            conda-forge
+alsa-lib                     1.2.16.1         h7cc23a3_1            conda-forge
+annotated-types              0.8.0            pyhd8ed1ab_0          conda-forge
+attrs                        26.1.0           pyhcf101f3_0          conda-forge
+backports.zstd               1.7.0            py314h680f03e_1       conda-forge
+bcftools                     1.24             h118bc1c_2            bioconda
+brotli-python                1.2.0            py314hcd2bdb6_4       conda-forge
+bwa-mem2                     2.3              he70b90d_0            bioconda
+bzip2                        1.0.8            hda65f42_10           conda-forge
+c-ares                       1.34.8           hebe6cf0_2            conda-forge
+ca-certificates              2026.7.22        hbd8a1cb_0            conda-forge
+cairo                        1.18.4           h3c89d7e_3            conda-forge
+certifi                      2026.7.22        pyhd8ed1ab_0          conda-forge
+charset-normalizer           3.5.1            pyhd8ed1ab_0          conda-forge
+click                        8.5.0            pyh5ded981_0          conda-forge
+coloredlogs                  15.0.1           pyhd8ed1ab_4          conda-forge
+colormath                    3.0.0            pyhd8ed1ab_4          conda-forge
+cpython                      3.14.7           py314hd8ed1ab_106     conda-forge
+expat                        2.8.1            hecca717_1            conda-forge
+fastp                        1.3.7            h43da1c4_0            bioconda
+fastqc                       0.12.1           hdfd78af_0            bioconda
+font-ttf-dejavu-sans-mono    2.37             hab24e00_0            conda-forge
+font-ttf-inconsolata         3.000            h77eed37_0            conda-forge
+font-ttf-source-code-pro     2.038            h77eed37_0            conda-forge
+font-ttf-ubuntu              0.83             h77eed37_3            conda-forge
+fontconfig                   2.18.3           h4db4eae_1            conda-forge
+fonts-conda-ecosystem        1                0                     conda-forge
+fonts-conda-forge            1                hc364b38_1            conda-forge
+giflib                       6.1.3            hebe6cf0_2            conda-forge
+graphite2                    1.3.15           h54a6638_1            conda-forge
+gsl                          2.6              he838d99_2            conda-forge
+h2                           4.4.1            pyhcf101f3_0          conda-forge
+hpack                        4.2.0            pyhd8ed1ab_0          conda-forge
+htslib                       1.24             ha79157c_0            bioconda
+humanfriendly                10.0             pyh707e725_8          conda-forge
+humanize                     4.16.0           pyhd8ed1ab_0          conda-forge
+hyperframe                   6.1.0            pyhd8ed1ab_0          conda-forge
+icu                          78.3             py310h44b86e0_2       conda-forge
+idna                         3.19             pyhcf101f3_0          conda-forge
+importlib-metadata           9.0.1            pyhcf101f3_0          conda-forge
+isa-l                        2.32.1           hb03c661_0            conda-forge
+jinja2                       3.1.6            pyhcf101f3_1          conda-forge
+jsonschema                   4.26.0           pyhcf101f3_1          conda-forge
+jsonschema-specifications    2025.9.1         pyhcf101f3_0          conda-forge
+kaleido-core                 0.2.1            h3644ca4_0            conda-forge
+keyutils                     1.6.3            h7cc23a3_1            conda-forge
+krb5                         1.22.2           hbc21106_2            conda-forge
+lcms2                        2.19.1           h9073bf1_3            conda-forge
+ld_impl_linux-64             2.46.1           default_hbd61a6d_102  conda-forge
+lerc                         4.2.0            hdb68285_0            conda-forge
+libblas                      3.11.0           11_h4a7cf45_openblas  conda-forge
+libcblas                     3.11.0           11_h0358290_openblas  conda-forge
+libcups                      2.3.3            h7a8fb5f_6            conda-forge
+libcurl                      8.22.0           ha042cf0_0            conda-forge
+libdeflate                   1.25             hd45a770_1            conda-forge
+libedit                      3.1.20250104     pl5321h373387f_1      conda-forge
+libev                        4.33             h280c20c_3            conda-forge
+libexpat                     2.8.1            hecca717_1            conda-forge
+libffi                       3.7.0            h81df57d_1            conda-forge
+libfreetype                  2.14.3           ha770c72_2            conda-forge
+libfreetype6                 2.14.3           h5e6c136_2            conda-forge
+libgcc                       16.2.0           ha9f2e26_4            conda-forge
+libgcc-ng                    16.2.0           h69a702a_4            conda-forge
+libgfortran                  16.2.0           h69a702a_4            conda-forge
+libgfortran5                 16.2.0           h6b99dfc_4            conda-forge
+libglib                      2.88.3           h569388d_4            conda-forge
+libgomp                      16.2.0           he0feb66_4            conda-forge
+libharfbuzz                  14.4.0           h23af247_1            conda-forge
+libhwy                       1.3.0            h4c17acf_1            conda-forge
+libiconv                     1.18             h0cb94f2_3            conda-forge
+libjpeg-turbo                3.2.0            hb03c661_1            conda-forge
+liblapack                    3.11.0           11_h47877c9_openblas  conda-forge
+liblzma                      5.8.3            hb03c661_1            conda-forge
+libmpdec                     4.0.0            hb03c661_2            conda-forge
+libnghttp2                   1.68.1           h74cf4be_1            conda-forge
+libopenblas                  0.3.34           pthreads_hcf972fe_1   conda-forge
+libpng                       1.6.58           h922cc85_1            conda-forge
+libpsl                       0.23.1           hd9e3e90_1            conda-forge
+libpython                    3.14.7           hdc7f604_106_cp314    conda-forge
+libsqlite                    3.53.4           h13e7031_1            conda-forge
+libssh2                      1.11.1           h6154650_1            conda-forge
+libstdcxx                    16.2.0           h934c35e_4            conda-forge
+libstdcxx-ng                 16.2.0           hdf11a46_4            conda-forge
+libtiff                      4.7.2            hcc2c06a_1            conda-forge
+libuuid                      2.42.3           hcfc3c73_0            conda-forge
+libwebp-base                 1.6.0            hd42ef1d_1            conda-forge
+libxcb                       1.17.0           hb83e432_2            conda-forge
+libxcrypt                    4.4.38           h280c20c_0            conda-forge
+libzlib                      1.3.2            h25fd6f3_3            conda-forge
+markdown                     3.10.3           pyhcf101f3_0          conda-forge
+markdown-it-py               4.2.0            pyhd8ed1ab_0          conda-forge
+markupsafe                   3.0.3            py314h67df5f8_1       conda-forge
+mathjax                      2.7.7            ha770c72_3            conda-forge
+mdurl                        0.1.2            pyhd8ed1ab_1          conda-forge
+multiqc                      1.35             pyhdfd78af_1          bioconda
+narwhals                     2.26.0           pyh5ded981_0          conda-forge
+natsort                      8.4.0            pyhcf101f3_2          conda-forge
+ncurses                      6.6              hdb14827_1            conda-forge
+networkx                     3.6.1            pyhcf101f3_0          conda-forge
+nspr                         4.40             h29cc59b_0            conda-forge
+nss                          3.118            h445c969_0            conda-forge
+numpy                        2.5.3            py314hd3a7d6b_0       conda-forge
+openjdk                      25.0.2           h1602c4f_26           conda-forge
+openjpeg                     2.5.4            heb1ab33_2            conda-forge
+openssl                      3.6.4            h781a0a9_0            conda-forge
+packaging                    26.3             pyhc364b38_0          conda-forge
+pcre2                        10.47            h8b3dc9c_1            conda-forge
+perl                         5.32.1           7_hd590300_perl5      conda-forge
+pillow                       12.3.0           py314h50bfbbb_3       conda-forge
+pip                          26.2.1           pyh145f28c_0          conda-forge
+pixman                       0.46.4           h54a6638_3            conda-forge
+plotly                       7.0.0            pyhd8ed1ab_0          conda-forge
+polars                       1.44.2           pyh3138b34_0          conda-forge
+polars-runtime-32            1.44.2           py311hb519a9e_0       conda-forge
+polars-runtime-compat        1.44.2           py311haeeaf9e_0       conda-forge
+pthread-stubs                0.4              h7cc23a3_1004         conda-forge
+pyaml-env                    1.2.2            pyh5ded981_1          conda-forge
+pydantic                     2.13.5           pyhcf101f3_0          conda-forge
+pydantic-core                2.46.5           py314h7e8cd81_1       conda-forge
+pygments                     2.21.0           pyhcf101f3_0          conda-forge
+pysocks                      1.7.1            pyha55dd90_7          conda-forge
+python                       3.14.7           hcd007b5_106_cp314    conda-forge
+python-dotenv                1.2.3            pyhcf101f3_0          conda-forge
+python-gil                   3.14.7           h4df99d1_106          conda-forge
+python-kaleido               0.2.1            pyhd8ed1ab_0          conda-forge
+python_abi                   3.14             9_cp314               conda-forge
+pyyaml                       6.0.3            py314h67df5f8_1       conda-forge
+readline                     8.3              hd6e31c0_1            conda-forge
+referencing                  0.37.0           pyhcf101f3_0          conda-forge
+regex                        2026.9.10        py314h89acca1_0       conda-forge
+requests                     2.34.2           pyhcf101f3_0          conda-forge
+rich                         15.0.0           pyhcf101f3_0          conda-forge
+rich-click                   1.9.9            pyhfa0c392_0          conda-forge
+rpds-py                      2026.6.3         py314h7e8cd81_2       conda-forge
+samtools                     1.24             h9dcdb79_1            bioconda
+spectra                      0.0.11           pyhd8ed1ab_2          conda-forge
+sqlite                       3.53.4           h9ffa6c4_1            conda-forge
+tiktoken                     0.14.0           py314h0f72434_1       conda-forge
+tk                           8.6.13           noxft_h1df4ec4_4      conda-forge
+tqdm                         4.70.0           pyh8f84b5b_0          conda-forge
+typeguard                    4.6.0            pyhcf101f3_0          conda-forge
+typing-extensions            4.16.0           h69aa097_0            conda-forge
+typing-inspection            0.4.4            pyhcf101f3_0          conda-forge
+typing_extensions            4.16.0           pyhcf101f3_0          conda-forge
+tzdata                       2026c            h151e31d_0            conda-forge
+urllib3                      2.7.0            pyhd8ed1ab_0          conda-forge
+xorg-libice                  1.1.2            h280c20c_0            conda-forge
+xorg-libsm                   1.2.6            h0d788c3_1            conda-forge
+xorg-libx11                  1.8.13           he1eb515_1            conda-forge
+xorg-libxau                  1.0.12           h7cc23a3_2            conda-forge
+xorg-libxdmcp                1.1.5            hb03c661_2            conda-forge
+xorg-libxext                 1.3.7            h7cc23a3_1            conda-forge
+xorg-libxfixes               6.0.2            h7cc23a3_1            conda-forge
+xorg-libxi                   1.8.3            h7cc23a3_1            conda-forge
+xorg-libxrandr               1.5.5            h7cc23a3_1            conda-forge
+xorg-libxrender              0.9.12           hb03c661_1            conda-forge
+xorg-libxt                   1.3.1            h7cc23a3_1            conda-forge
+xorg-libxtst                 1.2.5            h7cc23a3_4            conda-forge
+yaml                         0.2.5            hebe6cf0_3            conda-forge
+zipp                         4.1.0            pyhcf101f3_0          conda-forge
+zlib-ng                      2.3.3            hce19668_1            conda-forge
+zstd                         1.5.7            hb78ec9c_7            conda-forge
+```
+
 ## Step 1: Quality Control (FastQC + MultiQC)
 
-Okay our first thing to do is to get some baseline statistics about our raw sample reads. We are going to use FastQC to run the stats and then MultiQC to summarize and visualize the results. To use these softwares, I will be using the `snps` conda environment from class. To activate it, I used the command `conda activate snps`. Now that it is has been activated, let's get into our first folder, link our data, and get a bash script working (starting from the `analysis` folder). 
+Okay our first thing to do is to get some baseline statistics about our raw sample reads. We are going to use FastQC to run the stats and then MultiQC to summarize and visualize the results. With our conda environment activated, let's get into our first folder, link our data, and get a bash script working (starting from the `analysis` folder). 
 
 ### Commands
 
@@ -129,7 +304,47 @@ lrwxrwxrwx 1 dprater6 isaac2846 45 Sep 30 11:08 Sample_D_R1.fastq.gz -> ../../ra
 lrwxrwxrwx 1 dprater6 isaac2846 45 Sep 30 11:08 Sample_D_R2.fastq.gz -> ../../raw_data/raw_reads/Sample_D_R2.fastq.gz
 -rw-r--r-- 1 dprater6 isaac2846 91 Sep 30 11:08 link_data.sh
 ```
+Now we are going to run FastQC. I started with a simple shell script that would just echo the file name for every `fastq.qz` file in our folder, and once that was working, I added the command to run FastQC on all files using two threads to speed things up (it took around 7 minutes). 
 
+```bash
+nano fastqc.sh
+```
+The script, 
+
+```bash 
+for file in *fastq.gz
+do
+    echo $file
+fastqc -t 2 $file
+done
+```
+And then run. (Note, you will get some output on the screen showing the status of each sample). 
+
+```bash
+bash fastqc.sh 
+```
+And we can see it worked!
+
+```bash
+ls -lh *html
+```
+
+```bash
+-rw-r--r-- 1 dprater6 isaac2846 523K Sep 30 14:03 Sample_A_R1_fastqc.html
+-rw-r--r-- 1 dprater6 isaac2846 522K Sep 30 14:03 Sample_A_R2_fastqc.html
+-rw-r--r-- 1 dprater6 isaac2846 526K Sep 30 14:03 Sample_B_R1_fastqc.html
+-rw-r--r-- 1 dprater6 isaac2846 525K Sep 30 14:03 Sample_B_R2_fastqc.html
+-rw-r--r-- 1 dprater6 isaac2846 550K Sep 30 14:03 Sample_C_R1_fastqc.html
+-rw-r--r-- 1 dprater6 isaac2846 552K Sep 30 14:03 Sample_C_R2_fastqc.html
+-rw-r--r-- 1 dprater6 isaac2846 510K Sep 30 14:03 Sample_D_R1_fastqc.html
+-rw-r--r-- 1 dprater6 isaac2846 510K Sep 30 14:03 Sample_D_R2_fastqc.html
+```
+
+
+I am a bit confused on the MultiQC part. I know what it does and how it works, but its the part from the template that is confusing (ask about on Thursday). So for now, I am going to run Multiqc, just like we did in lab. 
+
+```bash 
+```
 
 
 MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
