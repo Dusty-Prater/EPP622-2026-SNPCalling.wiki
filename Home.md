@@ -92,7 +92,7 @@ And now I am just going to set up the main folders for our analysis. I may have 
 
 ```bash
 cd ../../analysis/
-
+mkdir 01_FastQC_raw_reads 02_fastp 03_alignment_bwa-mem2_and_samtools 04_variant_calling_bcftools 05_filtering_bcftools
 ```
 
 
