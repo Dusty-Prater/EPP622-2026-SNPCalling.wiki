@@ -398,6 +398,10 @@ One sample has adapter and polyG issues, one sample has low quality, one sample 
 For each sample, report R1 + R2.
 
 DRP: Once I opened the MultiQC file, I first looked at the **FastQC Quality Score** Panel to see who has some quality issues; A,B, and C were all really good with Phred Scores above 30 throughout the entire segment. D, on the other hand, started off fine, but dropped in quality around 25 base pairs in and stayed that way for both reads. I then looked for the sample with Adaptor and Poly G Issues. The panel for **Adaptor Content** and it showed that most samples were great on this metric, but sample C had high adaptor content and poly g tail issues (once you mouse over each one).  Next I looked for Low Coverage. I wasn't too sure what to look for exaclty, but I looked at the Sequence Counts Panel of the General Stats and that one column from Meg's script, and it looks like B had low reads overall, but i am not sure if that is right... 
+<img 
+  src="https://github.com/user-attachments/assets/0bb98069-c603-4be8-957e-4eddf90364fd"
+  alt="Hand-drawn MultiQC assessment"
+  width="900">
 
 | Sample | Total reads | Total bases | Quality issues? |
 | --- | --- | --- | --- |
