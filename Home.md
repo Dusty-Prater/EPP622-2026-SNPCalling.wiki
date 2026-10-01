@@ -447,7 +447,7 @@ do
     basename=$(echo "$R1" | sed 's/_R1.fastq.gz//')
     echo $R1
     echo $basename
-## Once you make sure that works as expected, then we can runthis part. Note: I added the --g command to detect poly g tails in our simulated data.
+## Once you make sure that works as expected, then we can runthis part. Note: I added the -g command to detect poly g tails in our simulated data.
 
 fastp   --in1 ${basename}_R1.fastq.gz \
         --out1 ${basename}_R1.trimmed.fastq.gz \
@@ -469,8 +469,6 @@ And then we can run this with the `bash fastp.sh` command. It took around 5 minu
 
 Okay I got some weird output on the command line when I ran it. It didn't detect any adaptors on samples A, B, or D. 
 
-```bash
-... 
 
 Sample_A
 Detecting adapter sequence for read1...
@@ -532,10 +530,28 @@ Sample_C.fastp.html           link_data.sh
 Given the cryptic advice at the beginning, I will run `fastqc` on our `*.trimmed.fastqc.gz` files. Since we already did this, we are just going to copy over our `fastqc.sh` file from the previous directory with the `cp ../01_FastQC_raw_reads/fastqc.sh ./fastqc_trimmed.sh` command. This will copy it over to our new directory and rename it (so we won't get confused in the future. Now, we just need to edit it with `nano fastqc_trimmed.sh`. Specifcally, we want to change it so it only works on the trimmed files. 
 
 ```bash
-``` 
+## Run FastQC on FastP output, note change in our for loop
+for file in *trimmed.fastq.gz
+do
+    echo $file
+fastqc -t 2 $file
+done
 
+``` 
+Once that is done we can use the `bash fastqc_trimmed.sh` command and wait. When it is done, we can look for our output with the `ls *trimmed_fastqc.html` command. 
+
+```bash
+Sample_A_R1.trimmed_fastqc.html  Sample_B_R1.trimmed_fastqc.html  Sample_C_R1.trimmed_fastqc.html  Sample_D_R1.trimmed_fastqc.html
+Sample_A_R2.trimmed_fastqc.html  Sample_B_R2.trimmed_fastqc.html  Sample_C_R2.trimmed_fastqc.html  Sample_D_R2.trimmed_fastqc.html
+```
+Now that we have this, we want to run MultiQC on these files specifically. Let's pick up with this in the next section. 
 
 #### MultiQC
+
+Okay so to run MultiQC, I made another script. 
+
+
+
 
 MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
 
