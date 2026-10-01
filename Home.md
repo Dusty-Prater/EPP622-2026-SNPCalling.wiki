@@ -548,7 +548,7 @@ Now that we have this, we want to run MultiQC on these files specifically. Let's
 
 #### MultiQC
 
-Okay so to run MultiQC, I made another script. 
+Okay so to run MultiQC, I tried a lot of things
 
 
 
