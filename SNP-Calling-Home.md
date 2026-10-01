@@ -54,7 +54,7 @@ And then we run the file.
 ```bash
 bash link_data.sh
 ```
-And it worked. We can see all out files in this folder using the `ls` command. 
+And it worked. We can see all out files in this folder using the `ls` command. Note: the reference genome is `sacCer3.fa`. 
 
 ```bash
 link_data.sh  sacCer3.fa.0123  sacCer3.fa.ann          sacCer3.fa.fai
