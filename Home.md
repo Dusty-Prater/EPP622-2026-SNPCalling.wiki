@@ -433,6 +433,49 @@ So now that we have our data here, we can run Fastp. We are going to copy's Meg'
 
 Since our data is weird we need to specify it to remove poly g tails. I did some googling and it seems like you can just add the `-g` flag to the `fastp` command to allow for removal of poly g tails from any type of data, as per [this tutorial](https://speciationgenomics.github.io/fastp/). I also double-checked the website by doing `fastp -help`.   
 
+
+Okay I got some weird output on the command line when I ran it. It didn't detect any adaptors on samples A, B, or D. 
+
+```bash
+... 
+
+Sample_A
+Detecting adapter sequence for read1...
+No adapter detected for read1
+
+Detecting adapter sequence for read2...
+No adapter detected for read2
+
+...
+
+Sample_B
+Detecting adapter sequence for read1...
+No adapter detected for read1
+
+Detecting adapter sequence for read2...
+No adapter detected for read2
+
+... 
+
+Sample_C
+Detecting adapter sequence for read1...
+>Illumina TruSeq Adapter Read 1
+AGATCGGAAGAGCACACGTCTGAACTCCAGTCA
+
+Detecting adapter sequence for read2...
+>Illumina TruSeq Adapter Read 2
+AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT
+
+...
+
+Sample_D
+Detecting adapter sequence for read1...
+No adapter detected for read1
+
+Detecting adapter sequence for read2...
+No adapter detected for read2
+```
+
 Comments 
 
 ```
