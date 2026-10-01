@@ -469,7 +469,7 @@ And then we can run this with the `bash fastp.sh` command. It took around 5 minu
 
 Okay I got some weird output on the command line when I ran it. It didn't detect any adaptors on samples A, B, or D. 
 
-
+```bash
 Sample_A
 Detecting adapter sequence for read1...
 No adapter detected for read1
@@ -506,6 +506,7 @@ No adapter detected for read1
 Detecting adapter sequence for read2...
 No adapter detected for read2
 ```
+
 But other than that it looks like it worked. Use the `ls` command and if it worked you should see the raw linked data, the trimmed version, and some quality control/stats files listed under `.html` and `.json`.  
 
 ```bash
