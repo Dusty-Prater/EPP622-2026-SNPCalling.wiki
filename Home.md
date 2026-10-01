@@ -14,7 +14,7 @@ Repository URL: https://github.com/Dusty-Prater/EPP622-2026-SNPCalling/wiki
 
 ## Setup
 ### Directories and Files
-<img width="4080" height="1884" alt="20260930_144355" src="https://github.com/user-attachments/assets/e48ba60d-3b4f-4169-8ba8-5c1d3c27eae2" />
+
 
 Create directory and symbolically link provided files. 
 
