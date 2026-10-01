@@ -549,14 +549,9 @@ Now that we have this, we want to run MultiQC on these files specifically. Let's
 
 #### MultiQC
 
-Okay so to run MultiQC, I tried a lot of things and they didn't work. 
+Okay so to run MultiQC, I tried a lot of things and they didn't work. Turns out, it wants the `*trimmed_fastqc.zip` not the `*trimmed_fastqc.html`. It has been a **long** week. 
 
-* I tried a loop, so we could get only the `trimmed_fastqc.html` files, but that didn't work as I expected. Like it was going through each file individually and running MultiQC.  
-* I then tried `multiqc ./*trimmed_fastqc.html -n multiqc_report_trimmed_reads.html`. This one acted like it was going to run, but at the end I got a cryptic message that said "No analysis results found. Cleaning up…" and it didn't make the MultiQC file.  
-
-I decided to just make a sub-folder `mkdir fast_qc_trimmed_results` and moved all the relevant files over `mv ./*trimmed_fastqc.html ./fast_qc_trimmed_results/`. This way everything is isolated from the other html files and json files, and I can `cd fast_qc_trimmed_results/` to the folder then run `multiqc . -n multiqc_report_raw_reads.html` from there.  
-
-
+So from this directory we can just run `multiqc ./*trimmed_fastqc.zip -n multiqc_report_trimmed_reads.html`. Once it runs, I used `scp sphinx:/lustre/isaac24/proj/UTK0505/dprater6/test_2/analysis/02_fastp/multiqc_report_trimmed_reads.html ./` to get it on my local machine. 
 
 
 MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
