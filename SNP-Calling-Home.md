@@ -272,7 +272,7 @@ zipp                         4.1.0            pyhcf101f3_0          conda-forge
 zlib-ng                      2.3.3            hce19668_1            conda-forge
 zstd                         1.5.7            hb78ec9c_7            conda-forge
 ```
-
+[[## Step 1: Quality Control (FastQC + MultiQC)]]
 ## Step 1: Quality Control (FastQC + MultiQC)
 
 Okay our first thing to do is to get some baseline statistics about our raw sample reads. We are going to use FastQC to run the stats and then MultiQC to summarize and visualize the results. With our conda environment activated, let's get into our first folder, link our data, and get a bash script working (starting from the `analysis` folder). 
