@@ -588,10 +588,10 @@ For each sample, report R1 + R2. Use the reference genome size above to calculat
 
 | Sample | Reads before | Reads after | Mean length before | Mean length after |
 | --- | --- | --- | --- | --- |
-| A | \- | \- | \- | \- |
-| B | \- | \- | \- | \- |
-| C | \- | \- | \- | \- |
-| D | \- | \- | \- | \- |
+| A | 1,609,300 | 1,609,300  | 150 | 150 |
+| B | 321,860 | 321,860  | 150 | ~125.9 |
+| C | 1,609,300  | 1,577,258 | 150 | 150 |
+| D | 1,609,300  | 1,609,300  | 150 | 150 |
 
 ## Step 3: Alignment (bwa-mem2 + samtools)
 
