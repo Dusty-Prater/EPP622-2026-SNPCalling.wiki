@@ -435,9 +435,36 @@ Sample_A_R2.fastq.gz  Sample_B_R2.fastq.gz  Sample_C_R2.fastq.gz  Sample_D_R2.fa
 ```
 
 #### FastP
-So now that we have our data here, we can run Fastp. We are going to copy's Meg's style and make a simple `echo` script, so we can extract the "base name" for each sample, so our loop will be easy to work with.
+So now that we have our data here, we can run Fastp. We are going to copy's Meg's style and make a simple `echo` script, so we can extract the "base name" for each sample, so our loop will be easy to work with. Let's use this command ` nano fastp.sh ` to get started. 
 
-Since our data is weird we need to specify it to remove poly g tails. I did some googling and it seems like you can just add the `-g` flag to the `fastp` command to allow for removal of poly g tails from any type of data, as per [this tutorial](https://speciationgenomics.github.io/fastp/). I also double-checked the website by doing `fastp -help`.   
+Since our data is weird we need to specify it to remove poly g tails. I did some googling and it seems like you can just add the `-g` flag to the `fastp` command to allow for removal of poly g tails from any type of data, as per [this tutorial](https://speciationgenomics.github.io/fastp/). I also double-checked the website by doing `fastp -help`.  This is what our final script for fastp should look like. 
+
+```bash
+## Run all files through fastp
+for R1 in *_R1.fastq.gz
+do
+## This part just takes the first part of our file name (i.e.the sample name) and stores it as a vairable which we can then pass into fastp.
+    basename=$(echo "$R1" | sed 's/_R1.fastq.gz//')
+    echo $R1
+    echo $basename
+## Once you make sure that works as expected, then we can runthis part. Note: I added the --g command to detect poly g tails in our simulated data.
+
+fastp   --in1 ${basename}_R1.fastq.gz \
+        --out1 ${basename}_R1.trimmed.fastq.gz \
+        --in2 ${basename}_R2.fastq.gz \
+        --out2 ${basename}_R2.trimmed.fastq.gz \
+        --detect_adapter_for_pe \
+        -g \
+        --thread 2 \
+        --json ${basename}.fastp.json \
+        --html ${basename}.fastp.html
+
+
+
+done
+```
+
+And then we can run this with the `bash fastp.sh` command. It took around 5 minutes on my machine. 
 
 
 Okay I got some weird output on the command line when I ran it. It didn't detect any adaptors on samples A, B, or D. 
@@ -484,12 +511,28 @@ No adapter detected for read2
 But other than that it looks like it worked. Use the `ls` command and if it worked you should see the raw linked data, the trimmed version, and some quality control/stats files listed under `.html` and `.json`.  
 
 ```bash
+Sample_A.fastp.html           Sample_C.fastp.json
+Sample_A.fastp.json           Sample_C_R1.fastq.gz
+Sample_A_R1.fastq.gz          Sample_C_R1.trimmed.fastq.gz
+Sample_A_R1.trimmed.fastq.gz  Sample_C_R2.fastq.gz
+Sample_A_R2.fastq.gz          Sample_C_R2.trimmed.fastq.gz
+Sample_A_R2.trimmed.fastq.gz  Sample_D.fastp.html
+Sample_B.fastp.html           Sample_D.fastp.json
+Sample_B.fastp.json           Sample_D_R1.fastq.gz
+Sample_B_R1.fastq.gz          Sample_D_R1.trimmed.fastq.gz
+Sample_B_R1.trimmed.fastq.gz  Sample_D_R2.fastq.gz
+Sample_B_R2.fastq.gz          Sample_D_R2.trimmed.fastq.gz
+Sample_B_R2.trimmed.fastq.gz  fastp.sh
+Sample_C.fastp.html           link_data.sh
 ```
 
 
 #### FastQC
 
-Given the cryptic advice at the beginning, I will run
+Given the cryptic advice at the beginning, I will run `fastqc` on our `*.trimmed.fastqc.gz` files. Since we already did this, we are just going to copy over our `fastqc.sh` file from the previous directory with the `cp ../01_FastQC_raw_reads/fastqc.sh ./fastqc_trimmed.sh` command. This will copy it over to our new directory and rename it (so we won't get confused in the future. Now, we just need to edit it with `nano fastqc_trimmed.sh`. Specifcally, we want to change it so it only works on the trimmed files. 
+
+```bash
+``` 
 
 
 #### MultiQC
