@@ -467,7 +467,7 @@ done
 And then we can run this with the `bash fastp.sh` command. It took around 5 minutes on my machine. 
 
 
-Okay I got some weird output on the command line when I ran it. It didn't detect any adaptors on samples A, B, or D. 
+Okay I got some weird output on the command line when I ran it. It didn't detect any adaptors on samples A, B, or D. But this matches our previous conclusion of Sample C having Adaptor contamination issues. 
 
 ```bash
 Sample_A
@@ -557,17 +557,32 @@ So from this directory we can just run `multiqc ./*trimmed_fastqc.zip -n multiqc
 MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
 
 ```
-for f in *.fastq.gz; do
+for f in *.trimmed_fastq.gz; do
   echo -ne "$f\t"
   zcat "$f" | awk 'NR%4==2{r++; b+=length($0)} END{printf "%d\t%d\t%.1f\n", r, b, b/r}'
 done | column -t
 ```
 
-This gives the total reads, then the total bases, then the average read length for each file.
+This gives the total reads, then the total bases, then the average read length for each file. And this is our output. 
+
+```
+Sample_A_R1.trimmed.fastq.gz  804650  120685966  150.0
+Sample_A_R2.trimmed.fastq.gz  804650  120685945  150.0
+Sample_B_R1.trimmed.fastq.gz  160930  24138101   150.0
+Sample_B_R2.trimmed.fastq.gz  160930  24138092   150.0
+Sample_C_R1.trimmed.fastq.gz  788629  99262858   125.9
+Sample_C_R2.trimmed.fastq.gz  788629  99240549   125.8
+Sample_D_R1.trimmed.fastq.gz  804650  120667096  150.0
+Sample_D_R2.trimmed.fastq.gz  804650  120667024  150.0
+```
+
+
+
+
 
 ### Results
 
-MultiQC report path and name: `_______`
+MultiQC report path `/lustre/isaac24/proj/UTK0505/dprater6/test_2/analysis/02_fastp/` and name: `multiqc_report_trimmed_reads.html`
 
 For each sample, report R1 + R2. Use the reference genome size above to calculate coverage.
 
