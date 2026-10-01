@@ -279,6 +279,7 @@ Okay our first thing to do is to get some baseline statistics about our raw samp
 
 ### Commands
 
+#### Linking Data
 ```
 cd 01_FastQC_raw_reads/
 nano link_data.sh
@@ -308,6 +309,7 @@ lrwxrwxrwx 1 dprater6 isaac2846 45 Sep 30 11:08 Sample_D_R2.fastq.gz -> ../../ra
 ```
 Now we are going to run FastQC. I started with a simple shell script that would just echo the file name for every `fastq.qz` file in our folder, and once that was working, I added the command to run FastQC on all files using two threads to speed things up (it took around 7 minutes). 
 
+#### FastQC
 ```bash
 nano fastqc.sh
 ```
@@ -341,7 +343,7 @@ ls -lh *html
 -rw-r--r-- 1 dprater6 isaac2846 510K Sep 30 14:03 Sample_D_R1_fastqc.html
 -rw-r--r-- 1 dprater6 isaac2846 510K Sep 30 14:03 Sample_D_R2_fastqc.html
 ```
-
+#### MultiQC
 
 I am a bit confused on the MultiQC part. I know what it does and how it works, but its the part from the template that is confusing (ask about on Thursday). So for now, I am going to run Multiqc, just like we did in lab (but with the `-n` flag to name it something unique). 
 
@@ -418,6 +420,8 @@ ADVICE: Its easier to compare the reads pre and post trimming if you run multiqc
 
 ### Commands
 
+#### Linking Data
+
 Okay, so we first need to get our data into the `02_fastp` directory. Since we have done this before, I am going to be brave and try copying our sh script from the previous directory here and run it. 
 
 ```bash
@@ -429,6 +433,8 @@ And it worked! Now we can run this with the `bash` command, and it should link o
 Sample_A_R1.fastq.gz  Sample_B_R1.fastq.gz  Sample_C_R1.fastq.gz  Sample_D_R1.fastq.gz  link_data.sh
 Sample_A_R2.fastq.gz  Sample_B_R2.fastq.gz  Sample_C_R2.fastq.gz  Sample_D_R2.fastq.gz
 ```
+
+#### FastP
 So now that we have our data here, we can run Fastp. We are going to copy's Meg's style and make a simple `echo` script, so we can extract the "base name" for each sample, so our loop will be easy to work with.
 
 Since our data is weird we need to specify it to remove poly g tails. I did some googling and it seems like you can just add the `-g` flag to the `fastp` command to allow for removal of poly g tails from any type of data, as per [this tutorial](https://speciationgenomics.github.io/fastp/). I also double-checked the website by doing `fastp -help`.   
@@ -475,12 +481,18 @@ No adapter detected for read1
 Detecting adapter sequence for read2...
 No adapter detected for read2
 ```
+But other than that it looks like it worked. Use the `ls` command and if it worked you should see the raw linked data, the trimmed version, and some quality control/stats files listed under `.html` and `.json`.  
 
-Comments 
+```bash
+```
 
-```
-commands
-```
+
+#### FastQC
+
+Given the cryptic advice at the beginning, I will run
+
+
+#### MultiQC
 
 MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
 
