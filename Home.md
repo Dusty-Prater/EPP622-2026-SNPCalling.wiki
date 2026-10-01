@@ -418,6 +418,21 @@ ADVICE: Its easier to compare the reads pre and post trimming if you run multiqc
 
 ### Commands
 
+Okay, so we first need to get our data into the `02_fastp` directory. Since we have done this before, I am going to be brave and try copying our sh script from the previous directory here and run it. 
+
+```bash
+cp ../01_FastQC_raw_reads/link_data.sh ./
+```
+And it worked! Now we can run this with the `bash` command, and it should link our data. We can check to see if with worked with the `ls` command. 
+
+```bash
+Sample_A_R1.fastq.gz  Sample_B_R1.fastq.gz  Sample_C_R1.fastq.gz  Sample_D_R1.fastq.gz  link_data.sh
+Sample_A_R2.fastq.gz  Sample_B_R2.fastq.gz  Sample_C_R2.fastq.gz  Sample_D_R2.fastq.gz
+```
+So now that we have our data here, we can run Fastp. We are going to copy's Meg's style and make a simple `echo` script, so we can extract the "base name" for each sample, so our loop will be easy to work with.
+
+Since our data is weird we need to specify it to remove poly g tails. I did some googling and it seems like you can just add the `-g` flag to the `fastp` command to allow for removal of poly g tails from any type of data, as per [this tutorial](https://speciationgenomics.github.io/fastp/). I also double-checked the website by doing `fastp -help`.   
+
 Comments 
 
 ```
