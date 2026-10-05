@@ -595,14 +595,102 @@ For each sample, report R1 + R2. Use the reference genome size above to calculat
 
 ## Step 3: Alignment (bwa-mem2 + samtools)
 
-### Commands
-Comments 
+### Linking Data
 
+Okay, Now that we have cleaned reads, let's align them to our reference genome. We can start by getting into this `analysis/03_alignment_bwa-mem2_and_samtools/` directory. To properly align our reads, we will need our reference genome and our cleaned reads.Let's symboliclly link them like this. 
+
+```bash
+ln -s ../../raw_data/reference_files/sacCer3.fa .
+ln -s ../02_fastp/*trimmed.fastq.gz .
+ls
 ```
-commands
+
+And it looks like it worked. 
+
+```bash
+Sample_A_R1.trimmed.fastq.gz  Sample_B_R1.trimmed.fastq.gz  Sample_C_R1.trimmed.fastq.gz  Sample_D_R1.trimmed.fastq.gz  sacCer3.fa
+Sample_A_R2.trimmed.fastq.gz  Sample_B_R2.trimmed.fastq.gz  Sample_C_R2.trimmed.fastq.gz  Sample_D_R2.trimmed.fastq.gz
 ```
 
+### Indexing and Aligning
 
+The first step here is to index our genome. This makes it so bwa-mem2 can read through the genome easier. This step took just a few seconds to run. 
+
+```bash
+bwa-mem2 index sacCer3.fa
+```
+If you get a bunch of files in your direcotry, then it worked! Now we can actually run the script. It is probably a good idea to run this as a screen (it took mine about 10 minutes) `screen -S bam_script`. 
+
+Now we need to make a script `nano bwa_mem2_alignment_script.sh` and we can use the following. 
+
+
+```bash
+# Loop over every trimmed R1 file.
+for R1 in *_R1.trimmed.fastq.gz
+do
+    # Get R2 name by switching R1 with R2, retaining the full path. Note, start with this (until the echo $SAMPLE) to make sure your files are being read correctly
+    R2="${R1/_R1/_R2}"
+
+    # Find the short sample name - no path
+    # first, extract the filename from a full file path.
+    # The ## tells Bash to find the longest possible match from
+    # the beginning of the string and delete it.
+    # The */ matches any text ending with a forward slash.
+    SAMPLE="${R1##*/}"
+    # second, remove _R1.trimmed.fastq.gz from the file name
+    SAMPLE="${SAMPLE%_R1.trimmed.fastq.gz}"
+
+    echo "$R1"
+    echo "$R2"
+    echo "$SAMPLE"
+
+bwa-mem2 mem \
+        sacCer3.fa \
+        -t 2 \
+        $R1 \
+        $R2 \
+      | samtools sort \
+        -@ 2 \
+        -o $SAMPLE.sorted.bam \
+        -
+## Build an index
+    samtools index "$SAMPLE.sorted.bam"
+
+
+
+done
+```
+Then we just run it `bash bwa_mem2_alignment_script.sh`. If it works, you should see `sorted.bam` and `*sorted.bam.bai` files for each of your samples. 
+
+### Stats
+
+
+Now, let's get some stats on how good our alignment did. We can make a script with `nano bwa_mem2_stats_script.sh`.
+
+
+```bash 
+for bamfile in *bam
+do
+        # The ${VAR%pattern} syntax removes "pattern" from the END of the value.
+        SAMPLE=${bamfile%.sorted.bam}
+        echo $SAMPLE
+        samtools stats -@ 2 $bamfile > $SAMPLE.stats.txt
+        samtools flagstat -@ 2 $bamfile > $SAMPLE.flagstat.txt
+        samtools coverage $bamfile > $SAMPLE.coverage.txt
+
+done
+```
+From this we are getting three different text files per sample. We can aggregate our results with our friend `multiqc`. To help keep things orderly, let's name our report something unique. 
+
+```bash
+multiqc ./*txt -n multiqc_report_alignments.html
+```
+Once that is done, we can scp it to our local machine. 
+
+
+```bash
+scp sphinx:/lustre/isaac24/proj/UTK0505/dprater6/test_2/analysis/03_alignment_bwa-mem2_and_samtools/*.html ./
+```
 ### Results
 
 MultiQC report path and name: `_______`
