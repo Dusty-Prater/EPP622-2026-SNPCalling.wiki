@@ -584,7 +584,7 @@ Sample_D_R2.trimmed.fastq.gz  804650  120667024  150.0
 
 MultiQC report path `/lustre/isaac24/proj/UTK0505/dprater6/test_2/analysis/02_fastp/` and name: `multiqc_report_trimmed_reads.html`
 
-For each sample, report R1 + R2. Use the reference genome size above to calculate coverage.
+For each sample, report R1 + R2. 
 
 | Sample | Reads before | Reads after | Mean length before | Mean length after |
 | --- | --- | --- | --- | --- |
@@ -706,15 +706,86 @@ Okay it looks like we did a good job at aligning our reads. All samples mapped a
 
 ## Step 4: Variant Calling (bcftools mpileup + call)
 
+### Conda Environment
+
+Okay now we want tocompile our results into a vcf file with `bcftools`. Make sure you are in the `snps` conda environment when you are running this. 
+
+```
+cd analysis/04_variant_calling_bcftools/
+conda install bioconda::bcftools
+conda activate bcftools
+```
+Now, let's get our aligned reads. 
+
+### Linking Data
+
+Let's link our data from our last step here. 
+
+```bash
+ln -s .cd ../03_alignment_bwa-mem2_and_samtools/*sorted.bam .
+ln -s ../03_alignment_bwa-mem2_and_samtools/*.sorted.bam.bai .
+
+```
+And we can see that this worked `ls -lh`. 
+
+```bash
+lrwxrwxrwx 1 dprater6 isaac2846 57 Oct  8 11:45 Sample_A.sorted.bam -> ../03_alignment_bwa-mem2_and_samtools/Sample_A.sorted.bam
+lrwxrwxrwx 1 dprater6 isaac2846 61 Oct  8 11:46 Sample_A.sorted.bam.bai -> ../03_alignment_bwa-mem2_and_samtools/Sample_A.sorted.bam.bai
+lrwxrwxrwx 1 dprater6 isaac2846 57 Oct  8 11:45 Sample_B.sorted.bam -> ../03_alignment_bwa-mem2_and_samtools/Sample_B.sorted.bam
+lrwxrwxrwx 1 dprater6 isaac2846 61 Oct  8 11:46 Sample_B.sorted.bam.bai -> ../03_alignment_bwa-mem2_and_samtools/Sample_B.sorted.bam.bai
+lrwxrwxrwx 1 dprater6 isaac2846 57 Oct  8 11:45 Sample_C.sorted.bam -> ../03_alignment_bwa-mem2_and_samtools/Sample_C.sorted.bam
+lrwxrwxrwx 1 dprater6 isaac2846 61 Oct  8 11:46 Sample_C.sorted.bam.bai -> ../03_alignment_bwa-mem2_and_samtools/Sample_C.sorted.bam.bai
+lrwxrwxrwx 1 dprater6 isaac2846 57 Oct  8 11:45 Sample_D.sorted.bam -> ../03_alignment_bwa-mem2_and_samtools/Sample_D.sorted.bam
+lrwxrwxrwx 1 dprater6 isaac2846 61 Oct  8 11:46 Sample_D.sorted.bam.bai -> ../03_alignment_bwa-mem2_and_samtools/Sample_D.sorted.bam.bai
+```
 ### Commands
 
-Comments 
 
+Now that we have our data here, we are going to run bdftools on all our bam files. To do this, let's make a list of all our files. 
+
+```bash
+ls ../03_alignment_bwa-mem2_and_samtools/*bam > bam_list.txt
 ```
-commands
+Now that we have that, let's make our script. 
+
+```bash
+nano varient_calling_script.sh
+```
+And now we can do ...
+
+```bash
+## Script for making vcf file
+## mpileup goes along all the genome and finds areas where there is a polymorphism, then call turns that information into our vcf file
+## ourt last line gives us the stats of our vcf
+## Note: Since we have a haploid genome I used the --ploidy 1 flag
+
+bcftools mpileup \
+  -Ou \
+  -q 5 \
+  -b bam_list.txt \
+  -f ../../raw_data/reference_files/sacCer3.fa \
+  -a AD,ADF,ADR,DP,SP | \
+bcftools call \
+  --ploidy 1\
+  -m \
+  -v \
+  -Oz \
+  -o test_2_data.raw.vcf.gz 
+
+bcftools stats  test_2_data.raw.vcf.gz > test_2_data.raw.stats.txt
 ```
 
-### Results
+Once that has been made, we can run it. It only took a few minutes on my machine, but `screen` is always an option. We can see our results with `ls`. 
+
+```bash
+Sample_A.sorted.bam      Sample_B.sorted.bam.bai  Sample_D.sorted.bam      test_2_data.raw.stats.txt
+Sample_A.sorted.bam.bai  Sample_C.sorted.bam      Sample_D.sorted.bam.bai  test_2_data.raw.vcf.gz
+Sample_B.sorted.bam      Sample_C.sorted.bam.bai  bam_list.txt             varient_calling_script.sh
+```
+
+`/lustre/isaac24/proj/UTK0505/dprater6/test_2/analysis/04_variant_calling_bcftools`
+
+
 
 bcftools stats report path and name: `_______`
 
