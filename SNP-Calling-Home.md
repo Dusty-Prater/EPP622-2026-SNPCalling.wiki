@@ -783,11 +783,9 @@ Sample_A.sorted.bam.bai  Sample_C.sorted.bam      Sample_D.sorted.bam.bai  test_
 Sample_B.sorted.bam      Sample_C.sorted.bam.bai  bam_list.txt             varient_calling_script.sh
 ```
 
-`/lustre/isaac24/proj/UTK0505/dprater6/test_2/analysis/04_variant_calling_bcftools`
 
 
-
-bcftools stats report path and name: `_______`
+bcftools stats report path and name: ``/lustre/isaac24/proj/UTK0505/dprater6/test_2/analysis/04_variant_calling_bcftools/test_2_data.raw.stats.txt``
 
 ## Step 5: Filtering (bcftools filter)
 
