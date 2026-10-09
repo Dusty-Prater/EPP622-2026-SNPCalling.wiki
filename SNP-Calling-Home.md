@@ -884,16 +884,16 @@ From `this folder` that holds all my analysis, here is the directory structure (
 | Sample | Filter | TP | FP | FN | Precision | Recall | F1 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | A | raw | 4,875 | 0 | 125 | 1 | 0.9750 | 0.9873 |
-| A | gentle | \- | \- | \- | \- | \- | \- |
+| A | gentle | 4,864 | 0 | 136 | 1 | 0.9728 | 0.9862 |
 | A | strict | \- | \- | \- | \- | \- | \- |
 | B | raw | 4,422 | 23 | 578 | 0.9948 | 0.8844 | 0.9364 |
-| B | gentle | \- | \- | \- | \- | \- | \- |
+| B | gentle | 4,419 | 0 | 581 | 1 | 0.8838 | 0.9383 |
 | B | strict | \- | \- | \- | \- | \- | \- |
 | C | raw | 4,871 | 2 | 129 | 0.9996 | 0.9742 | 0.9867 |
-| C | gentle | \- | \- | \- | \- | \- | \- |
+| C | gentle | 4,865 | 0 | 135 | 1 | 0.9730 | 0.9863 |
 | C | strict | \- | \- | \- | \- | \- | \- |
 | D | raw | 4,859 | 15 | 141 | 0.9996 | 0.9718 | 0.9842 |
-| D | gentle | \- | \- | \- | \- | \- | \- |
+| D | gentle | 4,851 | 1 | 149 | 0.9998 | 0.9702 | 0.9848 |
 | D | strict | \- | \- | \- | \- | \- | \- |
 
 ## Assignment Analysis - Questions to answer
