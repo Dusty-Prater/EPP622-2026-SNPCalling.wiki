@@ -791,27 +791,65 @@ bcftools stats report path and name: ``/lustre/isaac24/proj/UTK0505/dprater6/tes
 
 ### Commands
 
-I am going to try a gentle filtering and more stingent filtering. (WARNING: These are different filters than what we have seen in class.)
+#### Linking Data
 
-Gentle: exclude variants with a QUAL less than 20 or less than 5 total read depth across all samples.
+Let's link our raw vcf file from step 4. 
 
-Stringent: exclude variants with a QUAL less than 30 or less than 10 total read depth across all samples or a site level mapping quality (root mean square) of less than 40
 
 ```bash
-#filtering gentle
-#filtering stringent
+ln -s ../04_variant_calling_bcftools/*vcf.gz
 ```
 
+#### Filtering
+
+Now, we can filter our SNPs. We have two different thresholds for filtering a **Gentle** and a **Stringent** filter. 
+
+-   **Gentle**: exclude variants with a QUAL less than 20 or less than 5 total read depth across all samples.
+
+-   **Stringent**: exclude variants with a QUAL less than 30 or less than 10 total read depth across all samples or a site level mapping quality (root mean square) of less than 40
+
+
+##### Gentle Filtering
+
+Let's start with our **Gentle** filtering. We want to exclude varients that don't match our criteria, so we will use the `-e` flag in `bcftools filter`. For our logic terms of filtering, since we have an **or** statement, we will use `|`. It took me a bit of trial and error, but I got this command to finally work. it only took a few minutes, so you probably don't need `screen`. 
+
 ```bash
-# bcftools stats on gentle
-# bcftools stats on stringent
+bcftools filter -e 'TYPE="snp" & QUAL<20 | INFO/DP <5'\
+ -o test_2.gentle_filtered.vcf.gz test_2_data.raw.vcf.gz
+```
+
+Once we have our new vcf file `test_2.gentle_filtered.vcf.gz`, we need to look at the stats of it. 
+
+```bash
+bcftools stats test_2.gentle_filtered.vcf.gz > test_2.gentle_filtered.filteredMQ40DP10.stats.txt
+```
+
+##### Stringent Filtering
+
+
+For this step, I used the same logic as above, but traded out the specific parameters. Be sure to include the site level mapping step. 
+
+
+```bash
+bcftools filter -e 'TYPE="snp" & QUAL<30 | INFO/DP <10 | INFO/MQ<40'\
+ -o test_2.stringent_filtered.vcf.gz test_2_data.raw.vcf.gz
+
+bcftools stats test_2.stringent_filtered.vcf.gz > test_2.stringent_filtered.filtered.stats.txt
 ```
 
 ### Results
 
-bcftools stats report path and name for gentle filtering: `_______`
+bcftools stats report path and name for gentle filtering: `/lustre/isaac24/proj/UTK0505/dprater6/test_2/analysis/05_filtering_bcftools/test_2.gentle_filtered.filteredMQ40DP10.stats.txt`
 
-bcftools stats report path and name: for stringent filtering: `_______`
+
+bcftools stats report path and name: for stringent filtering: `/lustre/isaac24/proj/UTK0505/dprater6/test_2/analysis/05_filtering_bcftools/test_2.stringent_filtered.filtered.stats.txt`
+
+To get these values, I just did `nano` for each of the files. 
+
+Raw SNPs 4,920
+Gentle SNPs 4,869
+Stringent SNPs 4,774
+
 
 | VCF | number of SNPs |
 | --- | --- |
