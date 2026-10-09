@@ -876,6 +876,7 @@ With `ls`, we should have all of these files.
 
 ```bash
 evaluate_snps_v4.py  test_2.gentle_filtered.vcf.gz  test_2.stringent_filtered.vcf.gz  test_2_data.raw.vcf.gz  truth_snps.vcf
+```
 
 ### Commands
 
