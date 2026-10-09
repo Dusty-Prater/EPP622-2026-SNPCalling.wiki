@@ -811,7 +811,7 @@ Now, we can filter our SNPs. We have two different thresholds for filtering a **
 
 ##### Gentle Filtering
 
-Let's start with our **Gentle** filtering. We want to exclude varients that don't match our criteria, so we will use the `-e` flag in `bcftools filter`. For our logic terms of filtering, since we have an **or** statement, we will use `|`. It took me a bit of trial and error, but I got this command to finally work. it only took a few minutes, so you probably don't need `screen`. 
+Let's start with our **Gentle** filtering. We want to exclude varients that don't match our criteria, so we will use the `-e` flag in `bcftools filter`. For our logic terms of filtering, since we have an **or** statement, we will use `|`. It took me a bit of trial and error, but I got this command to finally work. [This](https://samtools.github.io/bcftools/howtos/filtering.html) website was pretty helpful with some examples.  It only took a few minutes, so you probably don't need `screen`. 
 
 ```bash
 bcftools filter -e 'TYPE="snp" & QUAL<20 | INFO/DP <5'\
