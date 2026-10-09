@@ -90,11 +90,11 @@ Sample_A_R1.fastq.gz  Sample_B_R1.fastq.gz  Sample_C_R1.fastq.gz  Sample_D_R1.fa
 Sample_A_R2.fastq.gz  Sample_B_R2.fastq.gz  Sample_C_R2.fastq.gz  Sample_D_R2.fastq.gz
 ```
 
-And now I am just going to set up the main folders for our analysis. I may have to come back and add a few more folders later on, but for now, each step in the exam is getting its own folder in `analysis/`. 
+And now I am just going to set up the main folders for our analysis. Each step in the exam is getting its own folder in `analysis/`. 
 
 ```bash
 cd ../../analysis/
-mkdir 01_FastQC_raw_reads 02_fastp 03_alignment_bwa-mem2_and_samtools 04_variant_calling_bcftools 05_filtering_bcftools
+mkdir 01_FastQC_raw_reads 02_fastp 03_alignment_bwa-mem2_and_samtools 04_variant_calling_bcftools 05_filtering_bcftools 06_evaluation/
 ```
 
 
