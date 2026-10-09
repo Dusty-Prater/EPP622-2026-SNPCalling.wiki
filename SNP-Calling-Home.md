@@ -846,16 +846,12 @@ bcftools stats report path and name: for stringent filtering: `/lustre/isaac24/p
 
 To get these values, I just did `nano` for each of the files. 
 
-Raw SNPs 4,920
-Gentle SNPs 4,869
-Stringent SNPs 4,774
-
 
 | VCF | number of SNPs |
 | --- | --- |
-| raw | \- |
-| gentle | \- |
-| stringent | \- |
+| raw | 4,920 |
+| gentle | 4,869 |
+| stringent | 4,774 |
 
 ## Step 6: Evaluation Against the Truth Set
 
