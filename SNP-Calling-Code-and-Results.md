@@ -855,22 +855,100 @@ To get these values, I just did `nano` for each of the files.
 
 ## Step 6: Evaluation Against the Truth Set
 
+Okay so now, we are going to see how many SNPs we actually got out of the 5,000 simulated SNPs we were given. 
+
+
+### Linking Data
+
+This step gets us our python script and our "truth" vcf. 
+
+```bash
+ln -s /lustre/isaac24/proj/UTK0505/test2/check/* .
+```
+
+This gets us our three vcf files we made including the raw, the gently filtered, and the stringently filtered. 
+
+```bash
+ln -s ../05_filtering_bcftools/*vcf.gz .
+```
+
+With `ls`, we should have all of these files. 
+
+```bash
+evaluate_snps_v4.py  test_2.gentle_filtered.vcf.gz  test_2.stringent_filtered.vcf.gz  test_2_data.raw.vcf.gz  truth_snps.vcf
+
 ### Commands
 
-Link to the provided evaluate_snps_v4.py and truth_snps.vcf. Find the precision, recall and F1 for gently filtered and stringently filtered SNP sets.
+Okay this section is very modular. For each section, Truth vs Raw, Truth vs Gentle, and Truth vs Stringent, we are going to need to create a shell script, edit our python code, and then run it. I did this one at a time then manually copied the output from the command line to a text file just to see it better for tabulating the final results. 
 
-Example of how to run evaluate_snps_v4.py:
+#### Truth vs Raw 
+
+Let's make our shell script.
+
+```bash
+nano evaluate_snps_truth_v_raw.sh
+```
+
+Here is what we need for our script. Note: you will have to change the `--calls`, `--tag`, and `--outdir` flags each time, so you don't overwrite things or get confused with naming later on. 
 
 ```bash
 python3 evaluate_snps_v4.py \
-    --truth truth_snps.vcf --calls <yourvcffile> \
-    --all-samples --tag strict --outdir outdir
+    --truth truth_snps.vcf --calls test_2_data.raw.vcf.gz \
+    --all-samples --tag strict --outdir truth_v_raw
 ```
 
+And then, evaluate. 
+
+```bash
+bash evaluate_snps_truth_v_raw.sh
 ```
-code
+And we just repeat the same process for the remaining sections. 
+
+#### Truth vs Gentle 
+
+Make a script. 
+
+```bash
+nano evaluate_snps_truth_v_gentle.sh
 ```
 
+Edit our python code inside of the script. 
+
+```bash
+python3 evaluate_snps_v4.py \
+    --truth truth_snps.vcf --calls test_2.gentle_filtered.vcf.gz \
+    --all-samples --tag gentle --outdir truth_v_gentle
+```
+
+And run our script. 
+
+```bash
+bash evaluate_snps_truth_v_gentle.sh
+```
+
+
+#### Truth vs Gentle 
+One more time! 
+
+Make a script. 
+
+```bash
+nano evaluate_snps_truth_v_stringent.sh
+```
+
+Edit our python code inside of the script. 
+
+```bash
+python3 evaluate_snps_v4.py \
+    --truth truth_snps.vcf --calls test_2.stringent_filtered.vcf.gz \
+    --all-samples --tag stringent --outdir truth_v_strigngent
+```
+
+And run the script. 
+
+```bash
+bash evaluate_snps_truth_v_stringent.sh
+```
 
 ### Results
 
