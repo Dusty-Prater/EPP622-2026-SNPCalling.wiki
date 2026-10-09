@@ -1,4 +1,5 @@
 Welcome to the EPP622-2026-SNPCalling wiki!
+![alt](https://img.ifunny.co/images/e2176679edd2f3354111a7c006e60572d41fd94dc800a199d74ced51d1251e18_1.jpg)
 
 This documents my Test 2 Code, Results, and Analysis. Here is a breakdown of the organization of this page. 
 
