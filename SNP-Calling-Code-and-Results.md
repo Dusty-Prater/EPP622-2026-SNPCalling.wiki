@@ -1,22 +1,12 @@
-# Lab Notebook Wiki — Template
+## Lab Notebook Information
 
-**Instructions:** Copy each the template to your own github wiki. You are welcome to break into multiple pages if that makes it easier for you, just keep all the sections.
-
-**Every command must be copy-pasteable and complete.** Not `ran fastp on the samples`. The actual command, with the actual arguments, in a formatted code block.
-
-**Each command needs a comment.** What are you running and why? No need to be too long, but something like "Running FastQC to check the quality of the reads."
-
-Your Name: Dusty Prater
-
-Server: Sphinx
-
-Repository URL: https://github.com/Dusty-Prater/EPP622-2026-SNPCalling/wiki
+* Dusty Prater
+* Server: Sphinx
+* Repository URL: https://github.com/Dusty-Prater/EPP622-2026-SNPCalling/wiki
+* Working Directory: `/lustre/isaac24/proj/UTK0505/dprater6/test_2`
 
 ## Setup
 ### Directories and Files
-
-
-Create directory and symbolically link provided files. 
 
 I first made a directory to keep this analysis separate from what we have done in-class, and then mirrored the structure of keeping the raw data separate from the analysis.  
 
@@ -54,7 +44,7 @@ And then we run the file.
 ```bash
 bash link_data.sh
 ```
-And it worked. We can see all out files in this folder using the `ls` command. Note: the reference genome is `sacCer3.fa`. 
+And it worked. We can see all out files in this folder using the `ls` command. Note: the reference genome is `sacCer3.fa`, which originated from [here](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000146045.2/).  
 
 ```bash
 link_data.sh  sacCer3.fa.0123  sacCer3.fa.ann          sacCer3.fa.fai
@@ -99,11 +89,11 @@ mkdir 01_FastQC_raw_reads 02_fastp 03_alignment_bwa-mem2_and_samtools 04_variant
 
 
 ### Conda Environment
-For this analysis, I will be using the `snps` conda environment from class. To activate it, I used the command `conda activate snps`. It was created using [this tutorial](https://github.com/mestato/EPP622_2026/wiki/Module-2.1---project-set-up%2C-conda%2C-fastqc%2C-multiqc#miniconda-set-up). 
 
-
+For this analysis, I will be using the `snps` conda environment from class. To activate it, I used the command `conda activate snps`. It was created using [this tutorial](https://github.com/mestato/EPP622_2026/wiki/Module-2.1---project-set-up%2C-conda%2C-fastqc%2C-multiqc#miniconda-set-up) and [this step](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000146045.2/) for installing `bcftools`. Make sure you are installing `bcftools`, while in your snps environment. 
 
 Here are all the software versions for this conda environment. 
+
 ```bash
 # packages in environment at /lustre/isaac24/scratch/dprater6/miniconda3/envs/snps:
 #
@@ -275,7 +265,7 @@ zstd                         1.5.7            hb78ec9c_7            conda-forge
 
 ## Step 1: Quality Control (FastQC + MultiQC)
 
-Okay our first thing to do is to get some baseline statistics about our raw sample reads. We are going to use FastQC to run the stats and then MultiQC to summarize and visualize the results. With our conda environment activated, let's get into our first folder, link our data, and get a bash script working (starting from the `analysis` folder). 
+Okay our first thing to do is to get some baseline statistics about our raw sample reads. We are going to use `FastQC` to run the stats and then `MultiQC` to summarize and visualize the results. With our conda environment activated, let's get into our first folder, link our data, and get a bash script working (starting from the `analysis` folder). 
 
 ### Commands
 
@@ -307,13 +297,16 @@ lrwxrwxrwx 1 dprater6 isaac2846 45 Sep 30 11:08 Sample_D_R1.fastq.gz -> ../../ra
 lrwxrwxrwx 1 dprater6 isaac2846 45 Sep 30 11:08 Sample_D_R2.fastq.gz -> ../../raw_data/raw_reads/Sample_D_R2.fastq.gz
 -rw-r--r-- 1 dprater6 isaac2846 91 Sep 30 11:08 link_data.sh
 ```
-Now we are going to run FastQC. I started with a simple shell script that would just echo the file name for every `fastq.qz` file in our folder, and once that was working, I added the command to run FastQC on all files using two threads to speed things up (it took around 7 minutes). 
+Now we are going to run `FastQC`. I started with a simple shell script that would just echo the file name for every `fastq.qz` file in our folder, and once that was working, I added the command to run `FastQC` on all files using two threads to speed things up (it took around 7 minutes). 
 
 #### FastQC
+
+Make the file
+
 ```bash
 nano fastqc.sh
 ```
-The script, 
+The script. **Note**: we are using two threads to speed things up, even though it probably doesn't make a difference here.  
 
 ```bash 
 for file in *fastq.gz
@@ -345,7 +338,7 @@ ls -lh *html
 ```
 #### MultiQC
 
-I am a bit confused on the MultiQC part. I know what it does and how it works, but its the part from the template that is confusing (ask about on Thursday). So for now, I am going to run Multiqc, just like we did in lab (but with the `-n` flag to name it something unique). 
+I am going to run Multiqc, just like we did in lab (but with the `-n` flag to name it something unique). 
 
 ```bash 
 multiqc . -n multiqc_report_raw_reads.html
@@ -367,6 +360,8 @@ And we can see with `ls -lh *html` that it worked!
 
 MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
 
+First, make a new file with `nano megs_multiqc_script.sh`. Then, copy the code below into that script. Lastly, run the code with `bash megs_multiqc_script`.  
+
 ```
 for f in *.fastq.gz; do
   echo -ne "$f\t"
@@ -375,8 +370,6 @@ done | column -t
 ```
 
 This gives the total reads, then the total bases, then the average read length for each file. 
-
-So I copied this into a shell script using the command `nano megs_multiqc_script.sh` and ran it using `bash megs_multiqc_script`. This was my output... 
 
 ```bash 
 Sample_A_R1.fastq.gz  804650  120697500  150.0
@@ -393,18 +386,21 @@ Sample_D_R2.fastq.gz  804650  120697500  150.0
 
 ### Results
 
-MultiQC report path `/lustre/isaac24/proj/UTK0505/dprater6/test_2/analysis/01_FastQC_raw_reads` and name: `multiqc_report_raw_reads.html`. I then used `scp sphinx:/lustre/isaac24/proj/UTK0505/dprater6/test_2/analysis/01_FastQC
+MultiQC report path and name:  `/lustre/isaac24/proj/UTK0505/dprater6/test_2/analysis/01_FastQC_raw_reads/multiqc_report_raw_reads.html`. 
+
+I then used `scp sphinx:/lustre/isaac24/proj/UTK0505/dprater6/test_2/analysis/01_FastQC
 _raw_reads/multiqc_report_raw_reads.html .` on my local terminal to get a copy of it to my `Downloads/` directory on my local machine.
 
-One sample has adapter and polyG issues, one sample has low quality, one sample has low coverage, and one is problem free. Label each sample below with its quality issues.
-For each sample, report R1 + R2.
+We know from Meg that one sample has adapter and polyG issues, one sample has low quality, one sample has low coverage, and one is problem free. 
 
-DRP: Once I opened the MultiQC file, I first looked at the **FastQC Quality Score** Panel to see who has some quality issues; A,B, and C were all really good with Phred Scores above 30 throughout the entire segment. D, on the other hand, started off fine, but dropped in quality around 25 base pairs in and stayed that way for both reads. I then looked for the sample with Adaptor and Poly G Issues. The panel for **Adaptor Content** and it showed that most samples were great on this metric, but sample C had high adaptor content and poly g tail issues (once you mouse over each one).  Next I looked for Low Coverage. I wasn't too sure what to look for exaclty, but I looked at the Sequence Counts Panel of the General Stats and that one column from Meg's script, and it looks like B had low reads overall, but i am not sure if that is right... . If that is right, then process of elimination says A has no issues (and it looks pretty good on all the other metrics). I also include a visual I made on our lab whiteboard to help explain the process graphically. 
+Once I opened the MultiQC file, I first looked at the **FastQC Quality Score** Panel to see who has some quality issues; A,B, and C were all really good with Phred Scores above 30 throughout the entire segment. D, on the other hand, started off fine, but dropped in quality around 25 base pairs in and stayed that way for both reads. I then looked for the sample with Adaptor and Poly G Issues. The panel for **Adaptor Content** and it showed that most samples were great on this metric, but sample C had high adaptor content and poly g tail issues (once you mouse over each one).  Next I looked for Low Coverage. I wasn't too sure what to look for exaclty, but I looked at the Sequence Counts Panel of the General Stats and that one column from Meg's script, and it looks like B had low reads overall, but i am not sure if that is right... . If that is right, then process of elimination says A has no issues (and it looks pretty good on all the other metrics). I also include a visual I made on our lab whiteboard to help explain the process graphically. 
+
 <img 
   src="https://github.com/user-attachments/assets/0bb98069-c603-4be8-957e-4eddf90364fd"
   alt="Hand-drawn MultiQC assessment"
   width="900">
 
+Note: For each sample, I added the values for R1 + R2 together. 
 | Sample | Total reads | Total bases | Quality issues? |
 | --- | --- | --- | --- |
 | A | 1,609,300 | 241,395,000 | **None** |
@@ -414,9 +410,7 @@ DRP: Once I opened the MultiQC file, I first looked at the **FastQC Quality Scor
 
 ## Step 2: Read Trimming and Filtering (fastp)
 
-WARNING: Because these reads are simulated, fastp fails to identify that they need poly-G tail trimming. Turn that on with a flag.
-
-ADVICE: Its easier to compare the reads pre and post trimming if you run multiqc on the results of fastqc of the trimmed files (and do not use the .json files from fastp).
+Okay, now lets `cd ../02_fastp`. 
 
 ### Commands
 
@@ -437,7 +431,7 @@ Sample_A_R2.fastq.gz  Sample_B_R2.fastq.gz  Sample_C_R2.fastq.gz  Sample_D_R2.fa
 #### FastP
 So now that we have our data here, we can run Fastp. We are going to copy's Meg's style and make a simple `echo` script, so we can extract the "base name" for each sample, so our loop will be easy to work with. Let's use this command ` nano fastp.sh ` to get started. 
 
-Since our data is weird we need to specify it to remove poly g tails. I did some googling and it seems like you can just add the `-g` flag to the `fastp` command to allow for removal of poly g tails from any type of data, as per [this tutorial](https://speciationgenomics.github.io/fastp/). I also double-checked the website by doing `fastp -help`.  This is what our final script for fastp should look like. 
+Since our data is weird, we need to specify it to remove poly g tails. I did some googling and it seems like you can just add the `-g` flag to the `fastp` command to allow for removal of poly g tails from any type of data, as per [this tutorial](https://speciationgenomics.github.io/fastp/). I also double-checked the website by doing `fastp -help`.  This is what our final script for fastp should look like. 
 
 ```bash
 ## Run all files through fastp
@@ -467,7 +461,7 @@ done
 And then we can run this with the `bash fastp.sh` command. It took around 5 minutes on my machine. 
 
 
-Okay I got some weird output on the command line when I ran it. It didn't detect any adaptors on samples A, B, or D. But this matches our previous conclusion of Sample C having Adaptor contamination issues. 
+Okay, I got some output on the command line when I ran it. It didn't detect any adaptors on samples A, B, or D. But this matches our previous conclusion of Sample C having Adaptor contamination issues. 
 
 ```bash
 Sample_A
@@ -507,7 +501,7 @@ Detecting adapter sequence for read2...
 No adapter detected for read2
 ```
 
-But other than that it looks like it worked. Use the `ls` command and if it worked you should see the raw linked data, the trimmed version, and some quality control/stats files listed under `.html` and `.json`.  
+Use the `ls` command and if it worked you should see the raw linked data, the trimmed version, and some quality control/stats files listed under `.html` and `.json`.  
 
 ```bash
 Sample_A.fastp.html           Sample_C.fastp.json
@@ -528,7 +522,9 @@ Sample_C.fastp.html           link_data.sh
 
 #### FastQC
 
-Given the cryptic advice at the beginning, I will run `fastqc` on our `*.trimmed.fastqc.gz` files. Since we already did this, we are just going to copy over our `fastqc.sh` file from the previous directory with the `cp ../01_FastQC_raw_reads/fastqc.sh ./fastqc_trimmed.sh` command. This will copy it over to our new directory and rename it (so we won't get confused in the future. Now, we just need to edit it with `nano fastqc_trimmed.sh`. Specifcally, we want to change it so it only works on the trimmed files. 
+Given the advice from Meg, I will run `fastqc` on our `*.trimmed.fastqc.gz` files. Since we already did this, we are just going to copy over our `fastqc.sh` file from the previous directory with the `cp ../01_FastQC_raw_reads/fastqc.sh ./fastqc_trimmed.sh` command. This will copy it over to our new directory and rename it (so we won't get confused in the future). 
+
+Now, we just need to edit it with `nano fastqc_trimmed.sh`. Specifically, we want to change it so it only works on the trimmed files. 
 
 ```bash
 ## Run FastQC on FastP output, note change in our for loop
@@ -549,9 +545,11 @@ Now that we have this, we want to run MultiQC on these files specifically. Let's
 
 #### MultiQC
 
-Okay so to run MultiQC, I tried a lot of things and they didn't work. Turns out, it wants the `*trimmed_fastqc.zip` not the `*trimmed_fastqc.html`. It has been a **long** week. 
+Okay so to run MultiQC, I tried a lot of things and they didn't work. Turns out, it wants the `*trimmed_fastqc.zip` not the `*trimmed_fastqc.html`. It has been a **long** week, lol. 
 
-So from this directory we can just run `multiqc ./*trimmed_fastqc.zip -n multiqc_report_trimmed_reads.html`. Once it runs, I used `scp sphinx:/lustre/isaac24/proj/UTK0505/dprater6/test_2/analysis/02_fastp/multiqc_report_trimmed_reads.html ./` to get it on my local machine. 
+So from this directory we can just run `multiqc ./*trimmed_fastqc.zip -n multiqc_report_trimmed_reads.html` to get our file.
+
+Once it finishes, I used `scp sphinx:/lustre/isaac24/proj/UTK0505/dprater6/test_2/analysis/02_fastp/multiqc_report_trimmed_reads.html ./` to get it on my local machine. 
 
 
 MultiQC gives a rounded number for total reads and does not report total bases per sample. To find out those numbers use this:
@@ -584,7 +582,7 @@ Sample_D_R2.trimmed.fastq.gz  804650  120667024  150.0
 
 MultiQC report path `/lustre/isaac24/proj/UTK0505/dprater6/test_2/analysis/02_fastp/` and name: `multiqc_report_trimmed_reads.html`
 
-For each sample, report R1 + R2. 
+For each sample, I added R1 + R2 values and then took the average for the appropriate columns. 
 
 | Sample | Reads before | Reads after | Mean length before | Mean length after |
 | --- | --- | --- | --- | --- |
@@ -595,9 +593,11 @@ For each sample, report R1 + R2.
 
 ## Step 3: Alignment (bwa-mem2 + samtools)
 
+Okay, Now that we have cleaned reads, let's align them to our reference genome.
+
 ### Linking Data
 
-Okay, Now that we have cleaned reads, let's align them to our reference genome. We can start by getting into this `analysis/03_alignment_bwa-mem2_and_samtools/` directory. To properly align our reads, we will need our reference genome and our cleaned reads.Let's symboliclly link them like this. 
+ We can start by getting into this `analysis/03_alignment_bwa-mem2_and_samtools/` directory. To properly align our reads, we will need our reference genome and our cleaned reads. Let's symbolically link them like this. 
 
 ```bash
 ln -s ../../raw_data/reference_files/sacCer3.fa .
@@ -614,15 +614,14 @@ Sample_A_R2.trimmed.fastq.gz  Sample_B_R2.trimmed.fastq.gz  Sample_C_R2.trimmed.
 
 ### Indexing and Aligning
 
-The first step here is to index our genome. This makes it so bwa-mem2 can read through the genome easier. This step took just a few seconds to run. 
+The first step here is to index our genome. This makes it so `bwa-mem2` can read through the genome easier. This step took just a few seconds to run. 
 
 ```bash
 bwa-mem2 index sacCer3.fa
 ```
 If you get a bunch of files in your direcotry, then it worked! Now we can actually run the script. It is probably a good idea to run this as a screen (it took mine about 10 minutes) `screen -S bam_script`. 
 
-Now we need to make a script `nano bwa_mem2_alignment_script.sh` and we can use the following. 
-
+Once inside our screen, we can make a script `nano bwa_mem2_alignment_script.sh`, and we can input the following. 
 
 ```bash
 # Loop over every trimmed R1 file.
@@ -706,9 +705,11 @@ Okay it looks like we did a good job at aligning our reads. All samples mapped a
 
 ## Step 4: Variant Calling (bcftools mpileup + call)
 
+Okay. Now, we want to compile our results into a vcf file with `bcftools`. Let's start inside `04_variant_calling_bcftools`. 
+
 ### Conda Environment
 
-Okay now we want tocompile our results into a vcf file with `bcftools`. Make sure you are in the `snps` conda environment when you are running this. 
+ Make sure you are in the `snps` conda environment when you are running this. 
 
 ```
 cd analysis/04_variant_calling_bcftools/
@@ -738,10 +739,10 @@ lrwxrwxrwx 1 dprater6 isaac2846 61 Oct  8 11:46 Sample_C.sorted.bam.bai -> ../03
 lrwxrwxrwx 1 dprater6 isaac2846 57 Oct  8 11:45 Sample_D.sorted.bam -> ../03_alignment_bwa-mem2_and_samtools/Sample_D.sorted.bam
 lrwxrwxrwx 1 dprater6 isaac2846 61 Oct  8 11:46 Sample_D.sorted.bam.bai -> ../03_alignment_bwa-mem2_and_samtools/Sample_D.sorted.bam.bai
 ```
+
 ### Commands
 
-
-Now that we have our data here, we are going to run bdftools on all our bam files. To do this, let's make a list of all our files. 
+Now that we have our data here, we are going to run `bcftools` on all our bam files. To do this, let's make a list of all our files. 
 
 ```bash
 ls ../03_alignment_bwa-mem2_and_samtools/*bam > bam_list.txt
@@ -757,7 +758,7 @@ And now we can do ...
 ## Script for making vcf file
 ## mpileup goes along all the genome and finds areas where there is a polymorphism, then call turns that information into our vcf file
 ## ourt last line gives us the stats of our vcf
-## Note: Since we have a haploid genome I used the --ploidy 1 flag
+## Note: Since we have a diploid genome I did not add any extra flags since this assumes diploid organism. 
 
 bcftools mpileup \
   -Ou \
@@ -766,7 +767,6 @@ bcftools mpileup \
   -f ../../raw_data/reference_files/sacCer3.fa \
   -a AD,ADF,ADR,DP,SP | \
 bcftools call \
-  --ploidy 1\
   -m \
   -v \
   -Oz \
@@ -784,10 +784,11 @@ Sample_B.sorted.bam      Sample_C.sorted.bam.bai  bam_list.txt             varie
 ```
 
 
-
 bcftools stats report path and name: ``/lustre/isaac24/proj/UTK0505/dprater6/test_2/analysis/04_variant_calling_bcftools/test_2_data.raw.stats.txt``
 
 ## Step 5: Filtering (bcftools filter)
+
+Now, we are going to filter our vcf file. Let's start in the `05_filtering_bcftools` directory.
 
 ### Commands
 
@@ -795,9 +796,8 @@ bcftools stats report path and name: ``/lustre/isaac24/proj/UTK0505/dprater6/tes
 
 Let's link our raw vcf file from step 4. 
 
-
 ```bash
-ln -s ../04_variant_calling_bcftools/*vcf.gz
+ln -s ../04_variant_calling_bcftools/*vcf.gz .
 ```
 
 #### Filtering
@@ -855,7 +855,7 @@ To get these values, I just did `nano` for each of the files.
 
 ## Step 6: Evaluation Against the Truth Set
 
-Okay so now, we are going to see how many SNPs we actually got out of the 5,000 simulated SNPs we were given. 
+Okay so now, we are going to see how many SNPs we actually got out of the 5,000 simulated SNPs we were given. Let's start in `06_evaluation`.
 
 
 ### Linking Data
