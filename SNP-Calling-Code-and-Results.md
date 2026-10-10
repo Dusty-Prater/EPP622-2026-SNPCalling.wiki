@@ -5,6 +5,12 @@
 * Repository URL: https://github.com/Dusty-Prater/EPP622-2026-SNPCalling/wiki
 * Working Directory: `/lustre/isaac24/proj/UTK0505/dprater6/test_2`
 
+<img src="https://img.ifunny.co/images/e2176679edd2f3354111a7c006e60572d41fd94dc800a199d74ced51d1251e18_1.jpg" alt="Description of the meme" width="200" align="right">
+
+* Text
+
+<br clear="all">
+
 ## Setup
 ### Directories and Files
 
