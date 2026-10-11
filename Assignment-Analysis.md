@@ -39,13 +39,9 @@ With this, I think we called it as a heterozygote due to the presence of A's and
 <br clear="all">
 
 
-<img src="
 <img width="317" height="206" alt="image" src="https://github.com/user-attachments/assets/a7eee3bb-f92a-473b-9902-c05111f9d3ec" alt="Description of the meme" width="400" align="left">
 
-This is the SNP from **NC_001136.10:139,214**. From the table, it looks like we called it as a heterozygote, since it is a false positive, that means it is likely a homozygote at this SNP location (in reality). From the table and visualized in Jbrowse, we can see that there were only six reads covered at this site, with 4 of them reporting a T and 2 reporting an A. We can also see a low quality call of 3.4. If you click on each of the reads at this site, it shows that all the reads with T's had a "match" while the reads with A's showed a "mismatch".  
-
-With this, I think we called it as a heterozygote due to the presence of A's and T's, but there were very few reads at this site and had very low quality. Even with our **gentle** filtering, we removed this SNP from the data set. 
-
+This is the SNP from **NC_001148.4:31538**. 
 <br clear="all">
 
 ## Next section
