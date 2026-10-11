@@ -19,5 +19,15 @@ For my False Positives, I picked the first two records of `nano Sample_B_raw_fal
 
 
 
-<img width="419" height="215" alt="image" src="https://github.com/user-attachments/assets/eafb8e79-97c1-46f0-a878-20f3603991f9" />
+<img src="https://github.com/user-attachments/assets/eafb8e79-97c1-46f0-a878-20f3603991f9" alt="Description of the meme" width="200" align="right">
 
+Your text goes here. The meme will appear on the right,
+and this text will wrap alongside it.
+
+You can include additional paragraphs here, too.
+
+<br clear="all">
+
+## Next section
+
+This content will start below the image.
