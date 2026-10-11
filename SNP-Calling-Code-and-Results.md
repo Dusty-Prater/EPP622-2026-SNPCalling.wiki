@@ -8,8 +8,13 @@
 * Working Directory: `/lustre/isaac24/proj/UTK0505/dprater6/test_2`
 
 
-* Text
+<img width="317" height="206" alt="image" src="https://private-user-images.githubusercontent.com/508122/658997272-6e359f2b-0114-49b7-bd6e-d48c6ffb41f6.jpg?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTE3NDgyNjgsIm5iZiI6MTc5MTc0Nzk2OCwicGF0aCI6Ii81MDgxMjIvNjU4OTk3MjcyLTZlMzU5ZjJiLTAxMTQtNDliNy1iZDZlLWQ0OGM2ZmZiNDFmNi5qcGc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYxMDExJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MTAxMVQxOTQ2MDhaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT02NjMwMWFiM2E3OTgyNGY0ZWM2OGIzNzczZjAxZjkwYWZkMzQyOGRiOTkxYTBkZmU5YjIyMWNmNTkwZGQzZDNmJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZqcGVnIn0.yGbHNt0ObE001Z6jPlbLnpTystB5EIoYNhvS4jRdhX4" alt="Description of the meme" width="400" align="left">
 
+Text
+
+<br clear="all">
+
+## Next section
 
 ## Setup
 ### Directories and Files
