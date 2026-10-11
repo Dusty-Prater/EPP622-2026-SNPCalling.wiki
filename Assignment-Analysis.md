@@ -53,10 +53,9 @@ This is the SNP from **NC_001148.4:31538**.
 | NC_001133.9 | 164538 | G | A | 1/1 | hom_alt | 0 | no_call | NA | NA | NA | NA | NA |
 
 
-<img width="137" height="259" alt="image" src="https://github.com/user-attachments/assets/3ed70094-d840-4b76-9c79-70418e021faf" alt="Description of the meme" width="400" align="right">
+<img width="304" height="242" alt="image" src="https://github.com/user-attachments/assets/e2a969f9-a4b8-4f18-b12b-8378af90a775" alt="Description of the meme" width="400" align="right">
 
 This is the SNP from **NC_001133.9:160949**. 
 <br clear="all">
-
 
 
