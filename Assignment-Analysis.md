@@ -12,10 +12,10 @@ Minimum one paragraph each.
 
 For my False Positives, I picked the first two records of `nano Sample_B_raw_false_positives.tsv`. This is the raw vcf before any filtering. I picked it as it had the most false positives. 
 
-| chrom | pos | ref | alt | called_gt | qual  | dp  | gq  | filter |
+| **chrom** | **pos** | **ref** | **alt** | **called_gt** | **qual** | **dp** | **gq** | **filter** |
 |---|---|---|---|---|---|---|---|---|
-| NC_001136.10 | 139214  | T | A | 0/1 | 3.4 | 6 | NA | . |
-|   |   |   |   |   |   |   |   |   |
+| NC_001136.10 | 139214 | T | A | 0/1 | 3.4 | 6 | NA | . |
+| NC_001136.10 | 801924 | T | C | 0/1 | 7.1  | 5 | NA | . |
 
 
 
