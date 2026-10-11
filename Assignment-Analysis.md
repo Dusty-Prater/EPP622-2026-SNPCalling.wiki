@@ -10,9 +10,9 @@ Minimum one paragraph each.
 
 > Pick **two false negatives** and **two false positives**, from any sample. For each, tell me the sample, tell me the chromosome and coordinate location, put in a screenshot of IGV or JBrowse, and explain the specific cause of the FN or FP call.
 
-For my False Positives, I picked the first two records of `nano Sample_B_raw_false_positives.tsv`. 
+For my False Positives, I picked the first two records of `nano Sample_B_raw_false_positives.tsv`. This is the raw vcf before any filtering. I picked it as it had the most false positives. 
 
-|   |   |   |   |   |   |   |   |   |
+| chrom | pos | ref | alt | called_gt | qual  | dp  | gq  | filter |
 |---|---|---|---|---|---|---|---|---|
 |   |   |   |   |   |   |   |   |   |
 |   |   |   |   |   |   |   |   |   |
