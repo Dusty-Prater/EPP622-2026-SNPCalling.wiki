@@ -59,3 +59,9 @@ This is the SNP from **NC_001133.9:160949**.
 <br clear="all">
 
 
+
+
+<img width="263" height="264" alt="image" src="https://github.com/user-attachments/assets/b780e762-e581-4f7d-b79c-1b89b6971a18" alt="Description of the meme" width="400" align="left">
+
+This is the SNP from **NC_001133.9:164538**. 
+<br clear="all">
