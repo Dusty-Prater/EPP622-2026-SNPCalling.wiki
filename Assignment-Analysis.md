@@ -14,7 +14,7 @@ For my False Positives, I picked the first two records of `nano Sample_B_raw_fal
 
 | chrom | pos | ref | alt | called_gt | qual  | dp  | gq  | filter |
 |---|---|---|---|---|---|---|---|---|
-|   |   |   |   |   |   |   |   |   |
+| NC_001136.10 | 139214  | T | A | 0/1 | 3.4 | 6 | NA | . |
 |   |   |   |   |   |   |   |   |   |
 
 
