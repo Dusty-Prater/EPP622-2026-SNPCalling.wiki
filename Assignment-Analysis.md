@@ -10,7 +10,7 @@ Minimum one paragraph each.
 
 > Pick **two false negatives** and **two false positives**, from any sample. For each, tell me the sample, tell me the chromosome and coordinate location, put in a screenshot of IGV or JBrowse, and explain the specific cause of the FN or FP call.
 
-To get started, I downloaded the following files and uploaded them to the track viewer in `JBrowse`. For all images of JBrowse, the first track shows both strands of DNA and the three potential reading frames for each strand, the second tract shows data from the VCF file, and the third track show the reads for Sample B. 
+To get started, I downloaded the following files and uploaded them to the track viewer in `JBrowse`. For all images of JBrowse, the first track shows both strands of DNA and the three potential reading frames for each strand, the second tract shows data from the VCF file, and the third track show the reads (via BAM files) for Sample B. 
 
 ```bash
 scp sphinx:/lustre/isaac24/proj/UTK0505/dprater6/test_2/raw_data/reference_files/sacCer3.fa .
@@ -18,6 +18,8 @@ scp sphinx:/lustre/isaac24/proj/UTK0505/dprater6/test_2/raw_data/reference_files
 scp sphinx:/lustre/isaac24/proj/UTK0505/dprater6/test_2/analysis/06_evaluation/test_2_data.raw.vcf.gz .
 scp sphinx:/lustre/isaac24/proj/UTK0505/dprater6/test_2/analysis/04_variant_calling_bcftools/Sample_B.sorted* .
 ```
+
+### False Positives
 
 For my False Positives, I picked the first and second to-last records of **Sample B** using `nano Sample_B_raw_false_positives.tsv`. This is the raw vcf before any filtering. I picked this sample as it had the most false positives. 
 
@@ -33,9 +35,16 @@ For my False Positives, I picked the first and second to-last records of **Sampl
 This is the SNP from **NC_001136.10:139,214**. From the table, it looks like we called it as a heterozygote, since it is a false positive, that means it is likely a homozygote at this SNP location (in reality). From the table and visualized in Jbrowse, we can see that there were only six reads covered at this site, with 4 of them reporting a T and 2 reporting an A. We can also see a low quality call of 3.4. If you click on each of the reads at this site, it shows that all the reads with T's had a "match" while the reads with A's showed a "mismatch".  
 
 With this, I think we called it as a heterozygote due to the presence of A's and T's, but there were very few reads at this site and had very low quality. Even with our **gentle** filtering, we removed this SNP from the data set. 
- 
 
-You can include additional paragraphs here, too.
+<br clear="all">
+
+
+<img src="
+<img width="317" height="206" alt="image" src="https://github.com/user-attachments/assets/a7eee3bb-f92a-473b-9902-c05111f9d3ec" alt="Description of the meme" width="400" align="left">
+
+This is the SNP from **NC_001136.10:139,214**. From the table, it looks like we called it as a heterozygote, since it is a false positive, that means it is likely a homozygote at this SNP location (in reality). From the table and visualized in Jbrowse, we can see that there were only six reads covered at this site, with 4 of them reporting a T and 2 reporting an A. We can also see a low quality call of 3.4. If you click on each of the reads at this site, it shows that all the reads with T's had a "match" while the reads with A's showed a "mismatch".  
+
+With this, I think we called it as a heterozygote due to the presence of A's and T's, but there were very few reads at this site and had very low quality. Even with our **gentle** filtering, we removed this SNP from the data set. 
 
 <br clear="all">
 
