@@ -6,6 +6,15 @@ Minimum one paragraph each.
 
 > What are the relative merits and drawbacks of filtering? Interpret the above chart in terms of the original quality issues, and how those yielded different outcomes. When is filtering a good idea vs when it is it a bad idea? Think specifically about false positives vs false negatives.
 
+## Question 3
+
 > Pick **two false negatives** and **two false positives**, from any sample. For each, tell me the sample, tell me the chromosome and coordinate location, put in a screenshot of IGV or JBrowse, and explain the specific cause of the FN or FP call.
+
+For my False Positives, I picked the first two records of `nano Sample_B_raw_false_positives.tsv`. 
+
+|-|-|-|-|-|-|-|-|-|
+
+
+
 <img width="419" height="215" alt="image" src="https://github.com/user-attachments/assets/eafb8e79-97c1-46f0-a878-20f3603991f9" />
 
