@@ -44,6 +44,12 @@ With this, I think we called it as a heterozygote due to the presence of A's and
 This is the SNP from **NC_001148.4:31538**. 
 <br clear="all">
 
-## Next section
+### False Negatives
+
+
+| chrom | pos | ref | alt | truth_gt | truth_zyg | hard | cause | called_gt | qual | dp | gq | depth_at_site |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NC_001133.9 | 160949 | G | A | 0/1 | het  | 0 | no_call  | NA | NA | NA | NA | NA |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |
 
 This content will start below the image.
