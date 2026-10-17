@@ -711,8 +711,8 @@ MultiQC report path and name: `/lustre/isaac24/proj/UTK0505/dprater6/test_2/anal
 | --- | --- | --- | --- |
 | A | 100% | 100% | 20.0 x |
 | B | 100% | 100% | 4.0 x |
-| C | 100% | 100% | 20.0 x |
-| D | 100% | 100% | 20.0 x |
+| C | 100% | 100% | 16.4 x |
+| D | 100% | 100% | 19.1 x |
 
 Okay it looks like we did a good job at aligning our reads. All samples mapped and were properly paired, since our Sample C (with a lot of adaptor contamination and poly g tails) came out clean, our previous work did a good job getting rid of the contamination. We have pretty good read depth for all but Sample B, which makes since as we flagged it for coverage issues. 
 
