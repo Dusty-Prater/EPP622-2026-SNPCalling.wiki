@@ -93,5 +93,9 @@ I wasn’t able to find the quality values for these reads, so I can’t say if 
 
 <img width="263" height="264" alt="image" src="https://github.com/user-attachments/assets/b780e762-e581-4f7d-b79c-1b89b6971a18" alt="Description of the meme" width="400" align="left">
 
-This is the SNP from **NC_001133.9:164538**. 
+This is the SNP from **NC_001133.9:164538**. From Jbrowse, we only got one read and it had a G at this locus. The table says that this was supposed to be homozygous AA, so I am guessing I called it something other than that. Based on my other result that had one read reported it as homozygous, maybe I called it as homozygous GG. 
+
+I still can’t find any quality values for this read, so I can only really say that the single read was detrimental to our SNP finding ability. 
+
+
 <br clear="all">
