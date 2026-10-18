@@ -23,7 +23,7 @@ In sum, to feel good about our SNP calling analysis, we want to have good sampli
 
 ## Question 2
 
-> What are the relative merits and drawbacks of filtering? Interpret the above chart in terms of the original quality issues, and how those yielded different outcomes. When is filtering a good idea vs when it is it a bad idea? Think specifically about false positives vs false negatives.
+> What are the relative merits and drawbacks of filtering? Interpret the [above chart](https://github.com/Dusty-Prater/EPP622-2026-SNPCalling/wiki/SNP-Calling-Code-and-Results#results-4) in terms of the original quality issues, and how those yielded different outcomes. When is filtering a good idea vs when it is it a bad idea? Think specifically about false positives vs false negatives.
 
 ## Question 3
 
