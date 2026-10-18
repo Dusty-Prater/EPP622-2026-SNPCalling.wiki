@@ -33,6 +33,7 @@ Similarly, it looks like the final "One-shot Script" is relatively compact and s
 The third thing I thought it would have messed up is remembering that the samples are haploid. In my past experience dabbling with AI, it often forgets little things (like the structure of data frames or certain commands). But this time, it was able to remember it was haploid and add that information  to the commands where necessary (e.g. `--ploidy 1` in `bcftools call`). 
 
 > Three things you don't understand and would want to learn more about before using. Or do you understand all of it? If so be ready to answer questions about it.
+
 I am surprised at how much of the script I am able to divine information out of, but I still do have a lot of questions and concerns I would want addressed before running it. 
 
 First, in the assumption the model says it is assuming Illumni-like reads, but I don’t know what all that includes or doesn’t. For instance, would this work for data from the DNA Ball sequencing platform or would it work on rad-seq data from a fern with no reference genome. I appreciate the assumption given, but I would be concerned that this code could just be like our flow chart, a very generalized pipeline that might only work on a very specific sequencing type in a specific organism. 
@@ -44,7 +45,11 @@ Third, and perhaps most important, I am looking through and I see a lot of what 
 
 > How specifically would you assess the results of this pipeline for accuracy?
 
+For accuracy (its ability to correctly identify SNPs), I think I would take a simulated data set (like the one we have) and run the pipeline we have been using vs the one AI made. Then we could take that python script and get a table, like the one below. 
 
+Program	True positives (TP)	False positives (FP)	True negatives (TN)	False negatives (FN)
+A	Count	Count	Count	Count
+H	Count	Count	Count	Count
 
 > What did the labs teach you that turned out to matter for evaluating the AI-generated code?
 
