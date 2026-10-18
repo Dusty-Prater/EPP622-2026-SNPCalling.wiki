@@ -53,3 +53,6 @@ I think that the biggest thing that the labs taught me that was useful for analy
 With that image in mind, I was able to read through the code and follow the logic. I was able to 
 
 > What is the value of learning about a computational genomics task before using AI for it — or is there none?
+
+----
+https://img2.timeinc.net/people/i/2015/gallery/spock-quotes/spock-4a-660.jpg
