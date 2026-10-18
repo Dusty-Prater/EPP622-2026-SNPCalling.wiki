@@ -17,17 +17,35 @@ Minimum one paragraph each.
 
 > Three things it got right.
 
+I was pretty impressed with how "good" this code was. I was expecting a lot of convoluted code and a bunch of random/inapplicable softwares. 
+
+The first thing that it got right was the tools/softwares it utilized. Out of the seven tools it utilized, it picked six that we also used in class (`fastqc`, `multiqc`, `fastp`, `bwa-mem2`, `samtools`, `bcftools`). The other tool it used `picard`; it also said it was optional.   
+
+The second thing that it got right was the alignment code. From class, I saw that the AI prompt used there made some crazy complex code, but this time, it made something relatively simple and straight forward. 
+
+```bash
+mkdir -p align bwa-mem2 mem -t ${THREADS} ${REF} \
+trim/${SAMPLE}.trim_R1.fastq.gz trim/${SAMPLE}.trim_R2.fastq.gz \ |
+samtools sort -@ ${THREADS} -o align/${SAMPLE}.sorted.bam
+```
+Similarly, it looks like the final "One-shot Script" is relatively compact and space efficient, especially relative to mine that has a lot of notes and checks. 
+
 > Three things you don't understand and would want to learn more about before using. Or do you understand all of it? If so be ready to answer questions about it.
 I am surprised at how much of the script I am able to divine information out of, but I still do have a lot of questions and concerns I would want addressed before running it. 
 
 First, in the assumption the model says it is assuming Illumni-like reads, but I don’t know what all that includes or doesn’t. For instance, would this work for data from the DNA Ball sequencing platform or would it work on rad-seq data from a fern with no reference genome. I appreciate the assumption given, but I would be concerned that this code could just be like our flow chart, a very generalized pipeline that might only work on a very specific sequencing type in a specific organism. 
 
-Second, in the fastp section, it is adding a bunch of flags (e.g. `--cut_front --cut_tail `, `--cut_window_size 4 `, `--length_required 50 `) compared to what we did in class. I was able to piece together what some flags might be doing, like `--cut_mean_quality 20 ` is probably looking at phred scores. But I would be worried about running this and it cuts away too much data and we lose a lot of information.   
-Third, and perhaps most important, I am looking through and I see a lot of what I am assuming are environmental variables (e.g. ${SAMPLE} , ${REF} ). I really don’t know what they are, how they work in the analysis, or where they come from.
+Second, in the fastp section, it is adding a bunch of flags (e.g. `--cut_front --cut_tail `, `--cut_window_size 4 `, `--length_required 50 `) compared to what we did in class. I was able to piece together what some flags might be doing, like `--cut_mean_quality 20 ` is probably looking at phred scores. But I would be worried about running this and it cuts away too much data and we lose a lot of information. There was also a metric called `ALT fraction`, and I really don't know what it is about.   
+
+Third, and perhaps most important, I am looking through and I see a lot of what I am assuming are environmental variables (e.g. ${SAMPLE} , ${REF} ). I really don’t know what they are, how they work in the analysis, or where they come from. Like I see we are assigning our reference genome to this variable `REF=ref/ref.fa`, but how is it doing it? Like is it just making a path or is it making a copy of our reference genome? 
 
 
 > How specifically would you assess the results of this pipeline for accuracy?
 
+
+
 > What did the labs teach you that turned out to matter for evaluating the AI-generated code?
+
+I think that the biggest thing that the labs taught me that was useful for analyzing the code is the overall pipeline/goal of each step. With that image in mind, I was able to read through the code and follow the logic. I was able to 
 
 > What is the value of learning about a computational genomics task before using AI for it — or is there none?
