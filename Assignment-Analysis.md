@@ -6,6 +6,21 @@ Minimum one paragraph each.
 
 > How did samples differ from each other in read count versus in read quality? Why does each matter for SNP calling?
 
+
+Samples A, B, and D all had similar read counts, more than 1.5 million after filtering, while sample B had around 300 thousand after filtering. Read quality in samples A, B, and C had mean quality phred scores of 35. Sample D was flagged for low quality, and had an average phred score of 33 for the first ten base pairs then drops in quality at a rate of roughly 5 phred points per 5 base pairs, ending with an average score of ~13. 
+
+For SNP calling, we are interested in finding SNPs, and our ability to find them is tied to the amount of evidence we can pull from the genome and how trustworthy that evidence is. 
+
+Read Count is one aspect of evidence.  It broadly tells us how many times we have sampled the genome for information. The more reads we have, the more we have sampled the genome 
+* either at new sites (coverage of the genome) 
+* or at sampled sites (read depth, makes us feel confident in what nucleotides are actually present) 
+If we have a high read count, we can feel pretty okay about our sampling effort (although it is worth checking on coverage and depth specifically. If it is low, like in our Sample B, then we might feel concerned about our sampling effort (we could be less likely to find SNPs). 
+
+Read quality is a measure of how trustworthy that evidence is. If the read quality is high, then we can feel pretty good about the read (the sequencing machine correctly ID’d the base). However, if the read quality is low, then we would be suspicious if our read reports the presence or absence of a SNP (could be a sequencing error). For example, Sample D has low quality issues, even though it sampled a lot of the genome, we might be more skeptical of what those reads say. 
+
+In sum, to feel good about our SNP calling analysis, we want to have good sampling of the genome (read count) and to feel good about the quality of our sampling (read quality). 
+
+
 ## Question 2
 
 > What are the relative merits and drawbacks of filtering? Interpret the above chart in terms of the original quality issues, and how those yielded different outcomes. When is filtering a good idea vs when it is it a bad idea? Think specifically about false positives vs false negatives.
