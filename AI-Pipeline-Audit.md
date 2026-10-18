@@ -17,7 +17,7 @@ Minimum one paragraph each.
 
 > Three things it got right.
 
-I was pretty impressed with how "good" this code was. I was expecting a lot of convoluted code and a bunch of random/inapplicable softwares. 
+I was pretty impressed with how "good" this code was. I was expecting a bunch of random/inapplicable tools, a lot of convoluted code, and a lot of little things missed. 
 
 The first thing that it got right was the tools/softwares it utilized. Out of the seven tools it utilized, it picked six that we also used in class (`fastqc`, `multiqc`, `fastp`, `bwa-mem2`, `samtools`, `bcftools`). The other tool it used `picard`; it also said it was optional.   
 
@@ -29,6 +29,8 @@ trim/${SAMPLE}.trim_R1.fastq.gz trim/${SAMPLE}.trim_R2.fastq.gz \ |
 samtools sort -@ ${THREADS} -o align/${SAMPLE}.sorted.bam
 ```
 Similarly, it looks like the final "One-shot Script" is relatively compact and space efficient, especially relative to mine that has a lot of notes and checks. 
+
+The third thing I thought it would have messed up is remembering that the samples are haploid. In my past experience dabbling with AI, it often forgets little things (like the structure of data frames or certain commands). But this time, it was able to remember it was haploid and add that information  to the commands where necessary (e.g. `--ploidy 1` in `bcftools call`). 
 
 > Three things you don't understand and would want to learn more about before using. Or do you understand all of it? If so be ready to answer questions about it.
 I am surprised at how much of the script I am able to divine information out of, but I still do have a lot of questions and concerns I would want addressed before running it. 
@@ -46,6 +48,8 @@ Third, and perhaps most important, I am looking through and I see a lot of what 
 
 > What did the labs teach you that turned out to matter for evaluating the AI-generated code?
 
-I think that the biggest thing that the labs taught me that was useful for analyzing the code is the overall pipeline/goal of each step. With that image in mind, I was able to read through the code and follow the logic. I was able to 
+I think that the biggest thing that the labs taught me that was useful for analyzing the code is the overall pipeline/goal of each step and what good code "should" look like. 
+
+With that image in mind, I was able to read through the code and follow the logic. I was able to 
 
 > What is the value of learning about a computational genomics task before using AI for it — or is there none?
