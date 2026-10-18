@@ -64,7 +64,11 @@ With this, I think we called it as a heterozygote due to the presence of A's and
 
 <img width="317" height="206" alt="image" src="https://github.com/user-attachments/assets/a7eee3bb-f92a-473b-9902-c05111f9d3ec" alt="Description of the meme" width="400" align="left">
 
-This is the SNP from **NC_001148.4:31538**. 
+This is the SNP from **NC_001148.4:31538**. From the table, it looks like we called it as a heterozygote, since it is a false positive, that means it is likely a homozygote at this SNP location (in reality). From the table and visualized in Jbrowse, we can see that there was only **one** read from this locus, and this read reported a C with a low quality score too. 
+
+I am not sure how it came to the conclusion it was a heterozygote (maybe just a quirk of the tools?), but our gentle filtering was able to remove it. 
+
+
 <br clear="all">
 
 ### False Negatives
