@@ -25,6 +25,10 @@ In sum, to feel good about our SNP calling analysis, we want to have good sampli
 
 > What are the relative merits and drawbacks of filtering? Interpret the [above chart](https://github.com/Dusty-Prater/EPP622-2026-SNPCalling/wiki/SNP-Calling-Code-and-Results#results-4) in terms of the original quality issues, and how those yielded different outcomes. When is filtering a good idea vs when it is it a bad idea? Think specifically about false positives vs false negatives.
 
+From the table, it looks like all our filtering removed the false positives (got rid of SNPs that weren't "real" SNPs relative to the truth data set). Specifically, the gentle filtering seemed to get rid of all the False Positives with the exception of Sample D, which had one remaining. Filtering also threw out some useful SNPs (the True Positives); the strict filtering seemed to throw out the most (~100 SNPs). 
+
+With this in mind, it seems like filtering is a good idea if you have low quality reads; just get rid out the reads that don't pass a certain quality filter, so you can feel pretty good about your down stream analysis. Filtering might want to be reconsidered (or at the very least relaxed) if you have low coverage; if you have few reads to begin with, then you could throw out the little useful information you have.  
+
 ## Question 3
 
 > Pick **two false negatives** and **two false positives**, from any sample. For each, tell me the sample, tell me the chromosome and coordinate location, put in a screenshot of IGV or JBrowse, and explain the specific cause of the FN or FP call.
