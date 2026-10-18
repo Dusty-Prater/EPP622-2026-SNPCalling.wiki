@@ -66,7 +66,7 @@ With this, I think we called it as a heterozygote due to the presence of A's and
 
 This is the SNP from **NC_001148.4:31538**. From the table, it looks like we called it as a heterozygote, since it is a false positive, that means it is likely a homozygote at this SNP location (in reality). From the table and visualized in Jbrowse, we can see that there was only **one** read from this locus, and this read reported a C with a low quality score too. 
 
-I am not sure how it came to the conclusion it was a heterozygote (maybe just a quirk of the tools?), but our gentle filtering was able to remove it. 
+I am not sure how it came to the conclusion it was a heterozygote (maybe just a quirk of the software and the bad quality and single read?), but our gentle filtering was able to remove it. 
 
 
 <br clear="all">
@@ -82,7 +82,10 @@ I am not sure how it came to the conclusion it was a heterozygote (maybe just a 
 
 <img width="304" height="242" alt="image" src="https://github.com/user-attachments/assets/e2a969f9-a4b8-4f18-b12b-8378af90a775" alt="Description of the meme" width="400" align="right">
 
-This is the SNP from **NC_001133.9:160949**. 
+This is the SNP from **NC_001133.9:160949**. From the Jbrowse, it looks like we got four reads and all of them reported a G. So we called this a Homozygous G SNP. From the table output, it looks like this was actually a heterozygous GA SNP, so our false negative makes sense. 
+
+I wasn’t able to find the quality values for these reads, so I can’t say if that impacted out incorrect SNP calling. However, the low read count isn’t helping us out here. 
+
 <br clear="all">
 
 
