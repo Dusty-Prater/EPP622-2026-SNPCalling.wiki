@@ -45,11 +45,20 @@ Third, and perhaps most important, I am looking through and I see a lot of what 
 
 > How specifically would you assess the results of this pipeline for accuracy?
 
-For accuracy (its ability to correctly identify SNPs), I think I would take a simulated data set (like the one we have) and run the pipeline we have been using vs the one AI made. Then we could take that python script and get a table, like the one below. 
+Before running any accuracy tests, I would want to see if it actually worked first. I would probably take one sample and use it in the pipeline, so we can quickly see if it runs on it or breaks after the second step. 
 
-Program	True positives (TP)	False positives (FP)	True negatives (TN)	False negatives (FN)
-A	Count	Count	Count	Count
-H	Count	Count	Count	Count
+For accuracy (its ability to correctly identify SNPs), I think I would start by taking a simulated data set (like the one we have) and running the pipeline we have been using vs the one AI made. Then we could take that python script and get a table, like the one below. We could then eyeball the results and see if they are comparable or different (if we wanted to put a number on it, we could run it as a preliminary chi-square test). I also just learned about the [McNemar's test](https://en.wikipedia.org/wiki/McNemar%27s_test), which might be more appropriate (but I am still figuring out what it is).
+
+|  | True Positive | False Positive | True Negative | False Negative |
+|---|---|---|---|---|
+| Human | X | X | X | X |
+| AI | X | X | X | X |
+
+ If you wanted to be super thorough, you could make a few different simulated data sets and feed them into both of the pipelines, record the same information above for each pipeline, convert it into metrics of specificity, sensitivity, and accuracy (number of true positives found out of total true positives), then run some two-sample t-tests and see if you find a significant difference on any of the metrics (e.g. the AI pipeline was more specific than the human pipeline but had bad sensitivity).  
+
+Since the pipelines are so similar, I would be surprised if there was a difference in the two pipeline's final results. 
+
+
 
 > What did the labs teach you that turned out to matter for evaluating the AI-generated code?
 
