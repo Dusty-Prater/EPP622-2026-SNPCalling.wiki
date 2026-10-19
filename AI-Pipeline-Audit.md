@@ -64,7 +64,12 @@ Since the pipelines are so similar, I would be surprised if there was a differen
 
 I think that the biggest thing that the labs taught me that was useful for analyzing the code is the overall pipeline/goal of each step and what good code "should" look like. 
 
-With that image in mind, I was able to read through the code and follow the logic. I was able to 
+I think that there were three big things that the labs taught me that was useful for analyzing the code, the overall pipeline/goal of each step, what "good code" should look like, and how to read code. 
+
+First, having [this image](https://github.com/mestato/EPP622_2026/wiki#module-2-grading) in mind, I was able to read through the code and follow the logic. I was able to walk into the code and know what should be happening and general things to look for (e.g. alignment needs the reference and the sample reads, bcftools is a common tool for finding and recording variants, etc.). I think this is just how my mind works; I like having a map and a general lay of the land for all things in life. 
+
+The second thing that was very helpful from the labs was having Meg model what good code should look like (simple and step-wise: making sure every step works before hand). 
+
 
 > What is the value of learning about a computational genomics task before using AI for it — or is there none?
 
