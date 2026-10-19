@@ -64,15 +64,17 @@ Since the pipelines are so similar, I would be surprised if there was a differen
 
 I think that the biggest thing that the labs taught me that was useful for analyzing the code is the overall pipeline/goal of each step and what good code "should" look like. 
 
-I think that there were three big things that the labs taught me that was useful for analyzing the code, the overall pipeline/goal of each step, what "good code" should look like, and how to read code. 
+I think that there were two big things that the labs taught me that was useful for analyzing the code, the overall pipeline/goal of each step and what "good code" should look like/how to read code. 
 
 First, having [this image](https://github.com/mestato/EPP622_2026/wiki#module-2-grading) in mind, I was able to read through the code and follow the logic. I was able to walk into the code and know what should be happening and general things to look for (e.g. alignment needs the reference and the sample reads, bcftools is a common tool for finding and recording variants, etc.). I think this is just how my mind works; I like having a map and a general lay of the land for all things in life. 
 
+The other thing that was very helpful from the labs was having Meg model what good code should look like (simple and step-wise: making sure every step works before hand) and how to read it (what `\` and `>` mean in English). Before this class, I was just handed code (from my advisor and colleagues) and told to run it (and when it failed, to figure it our on my own); this would inevitably leave me trying to look at everything all at once and getting frustrated because there was too much to look at and understand. So I really appreciate the approach of testing things and running commands on one sample, going through the output to see what it is supposed to do, and explaining what everything means. Now, when I look at the AI generated code, I mentally break it up into the smallest bits possible and reading it (often in Meg’s or Zane’s voice), instead of trying to take it all in at once. This allows me to see what is going on and where things may go wrong.
 
 
 > What is the value of learning about a computational genomics task before using AI for it — or is there none?
 
-I feel like there is value in learning about a computational genomics task before using AI to make code for us to run. 
+I feel like there is value in learning about a computational genomics task before using AI to make code for us to run. As previously alluded to, I like having an overview of everything going on with a task. So whenever, AI spits out code and doesn't explain the full context of things, I get nervous about it (like will it run correctly, is there something it has missed or assumed I had upstream of this particular command, etc). However, with a map (and some detailed examples of that map in action), I feel a lot better about the pipeline and interpreting whatever code the AI may spit out. 
 
-----
+I also feel like AI side-steps a lot of pedagogy and best practices for learning. As humans, we learn best when given simple things to start with (counting, addition and subtraction, multiplication and long division, etc.) which then build up to more complex things (algebra, calculus, etc.). Although I have tried prompting AI to give code in this way, it always opt to just give the final product with little to no foundation build up. So I feel like it really isn't teaching so the user won't learn about the different tools and pipelines.   
+
 [[https://img2.timeinc.net/people/i/2015/gallery/spock-quotes/spock-4a-660.jpg]]
