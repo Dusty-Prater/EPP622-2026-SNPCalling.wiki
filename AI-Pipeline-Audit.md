@@ -68,10 +68,11 @@ I think that there were three big things that the labs taught me that was useful
 
 First, having [this image](https://github.com/mestato/EPP622_2026/wiki#module-2-grading) in mind, I was able to read through the code and follow the logic. I was able to walk into the code and know what should be happening and general things to look for (e.g. alignment needs the reference and the sample reads, bcftools is a common tool for finding and recording variants, etc.). I think this is just how my mind works; I like having a map and a general lay of the land for all things in life. 
 
-The second thing that was very helpful from the labs was having Meg model what good code should look like (simple and step-wise: making sure every step works before hand). 
 
 
 > What is the value of learning about a computational genomics task before using AI for it — or is there none?
+
+I feel like there is value in learning about a computational genomics task before using AI to make code for us to run. 
 
 ----
 [[https://img2.timeinc.net/people/i/2015/gallery/spock-quotes/spock-4a-660.jpg]]
